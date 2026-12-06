@@ -235,7 +235,7 @@ function SalleIdentite({ p, suivant, fiche }) {
           )}
           {b.planches && (b.planches.length > 1
             ? <CarrouselPlanches items={b.planches} />
-            : <img className="id-planche" src={b.planches[0].src} alt={b.planches[0].alt} loading="lazy" />)}
+            : <div className="id-planche-wrap"><img className="id-planche" src={b.planches[0].src} alt={b.planches[0].alt} loading="lazy" /></div>)}
           {b.regles && (
             <ul className="id-regles">
               {b.regles.map((r) => <li key={r}>{r}</li>)}

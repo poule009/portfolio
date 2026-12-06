@@ -13,6 +13,7 @@ import Salle from './components/Salle.jsx'
 import Apropos from './components/Apropos.jsx'
 import Contact from './components/Contact.jsx'
 import Aira from './components/Aira.jsx'
+import Pastille from './components/Pastille.jsx'
 import { useRoute } from './router.js'
 
 export default function App() {
@@ -49,6 +50,7 @@ export default function App() {
       {route.nom === 'contact' && <Contact />}
       {route.nom === 'projet' && <Salle id={route.id} />}
       <Footer />
+      <Pastille />
       <Aira />
     </>
   )

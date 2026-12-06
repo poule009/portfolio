@@ -193,8 +193,9 @@ export default function Hero() {
           <span className="hero__line hero__line--2"><Lettres texte={LIGNE_2} /></span>
         </h1>
         <p className="hero__text hero__in" style={{ '--d': '1700ms' }}>
-          Je suis El Hadji Malick Aidara Badiane. Quand j’ai vu de vrais utilisateurs bloquer sur les
-          produits que je construisais, j’ai décidé de me former au design.
+          <span className="hero__text-long">Je suis El Hadji Malick Aidara Badiane. Quand j’ai vu de vrais utilisateurs bloquer sur les
+          produits que je construisais, j’ai décidé de me former au design.</span>
+          <span className="hero__text-court">Quand j’ai vu de vrais utilisateurs bloquer sur mes produits, j’ai décidé de me former au design.</span>
         </p>
         <div className="hero__actions hero__in" style={{ '--d': '1850ms' }}>
           <a className="btn btn--primary" href="#projets">Voir mes projets</a>

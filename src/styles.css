@@ -1028,3 +1028,194 @@ html[data-calme="true"] .hero-cadre { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18
 /* Logo : nom complet sur deux lignes, en Nunito Bold (voir la charte du logo) */
 .logo { gap: 10px; }
 .logo__nom { font-family: 'Nunito', 'Hanken Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 15px; line-height: 1.14; letter-spacing: 0; }
+
+/* ───── Mobile : sobre, aéré, sans cadres (téléphone seulement) ───── */
+@media (max-width: 700px) {
+  /* Plus de cadres en bois ni d'ombres : les images respirent */
+  .cadre__bois { padding: 0; background: none; box-shadow: none; }
+  .cadre__toile { border: 0; border-radius: 18px; }
+  .piece a:hover .cadre__bois, .accueil-mur a:hover .cadre__bois { box-shadow: none; }
+
+  /* Sections : marges généreuses, séparateurs ondulés retirés */
+  .section { padding: 72px 24px; }
+  .section--sep > .wave-line, .wave-line, .wave-band { display: none; }
+  .section__head { margin-bottom: 32px; gap: 20px; }
+  .title { font-size: 32px; line-height: 38px; letter-spacing: -0.6px; }
+
+  /* Accueil : un seul message, centré */
+  .hero-wrap { margin: 0; }
+  .hero-cadre { padding: 0; background: none; box-shadow: none; }
+  .hero-cadre .hero, [data-theme='dark'] .hero-cadre .hero { border: 0; background: none; min-height: 0; padding: 40px 24px 64px; }
+  .hero__canvas { display: none; }
+  .hero__content { gap: 28px; }
+  .hero__portrait { order: -1; justify-self: center; max-width: 104px; }
+  .hero__portrait .cadre__toile { aspect-ratio: 1 / 1 !important; border-radius: 50%; }
+  .hero__texte { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+  .hero .label { font-size: 13px; letter-spacing: 1.6px; justify-content: center; }
+  .hero-cadre .hero__title { font-size: clamp(34px, 10.4vw, 44px); line-height: 1.12; letter-spacing: -0.8px; }
+  .hero__line { white-space: normal; }
+  .hero__text { font-size: 17px; line-height: 27px; max-width: 32ch; }
+  .hero__actions { flex-direction: column; align-items: stretch; width: 100%; gap: 14px; }
+  .hero__actions .btn--primary { width: 100%; padding-top: 16px; padding-bottom: 16px; }
+  .hero__actions .btn--secondary { border-color: transparent; background: none; color: var(--texte-2); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Projets : une carte claire à la fois */
+  .accueil-mur { margin-top: 0; padding: 0; background: none; border-radius: 0; overflow: visible; }
+  .accueil-mur ul { padding: 0; gap: 56px; }
+  .accueil-mur__sol { display: none; }
+  .accueil-mur .cadre__toile, .galerie-liste .cadre__toile { border-radius: 18px; }
+  .preview__tag { display: none; }
+  .accueil-mur .cartel .plaque__num, .cartel .plaque__num { display: none; }
+  .accueil-mur .cartel { margin-top: 18px; padding-left: 0; gap: 6px; }
+  .accueil-mur .cartel__titre { font-size: 24px; line-height: 30px; }
+  .section__head .btn { align-self: flex-start; }
+
+  /* Méthode et outils : on garde l'essentiel */
+  .step { border: 0; padding: 0; background: none; }
+  .step__num { display: none; }
+  .steps { gap: 28px; }
+  .outils__icone { display: none; }
+  .outils { gap: 36px; }
+  .outils__groupe .muted { display: none; }
+
+  /* Parcours : sans cadre, bien aéré */
+  .portrait--certif .cadre__toile { border: 1px solid var(--bordure); }
+  .journey { gap: 32px; }
+
+  /* Pied de page : l'essentiel seulement */
+  .footer { padding-top: 48px; padding-bottom: 24px; }
+  .footer__waves { display: none; }
+  .footer__buttons { flex-direction: column; align-items: stretch; }
+  .footer__buttons .btn { width: 100%; }
+
+  /* Bouton Aira : discret, sans texte */
+  .aira__bouton { padding: 10px; gap: 0; }
+  .aira__bouton span:not(:first-child) { display: none; }
+}
+
+@media (max-width: 700px) {
+  html .hero-cadre, html[data-calme="true"] .hero-cadre { box-shadow: none; min-height: 0; background: none; }
+  .hero-cadre .hero { box-shadow: none; }
+  /* Sur téléphone il n'y a pas de survol : on montre directement l'écran en couleur */
+  .preview__avant { display: none; }
+  .preview__apres { clip-path: none !important; }
+  .footer__info > div:first-child { display: none; }
+}
+@media (max-width: 700px) {
+  .accueil-mur .cadre__bois, .galerie-liste .cadre__bois, .etape__ecrans .cadre__bois, .hero__portrait .cadre__bois { padding: 0; }
+  .accueil-mur .cadre__toile, .galerie-liste .cadre__toile, .etape__ecrans .cadre__toile, .hero__portrait .cadre__toile { border: 0; }
+  .galerie-liste .cadre__toile { height: auto; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 700px) {
+  .salle-page { padding: 24px 24px 80px; }
+  .salle-page__retour { margin-bottom: 28px; }
+  .salle-page .title { font-size: 34px; line-height: 40px; }
+  .salle-page__texte { font-size: 17px; line-height: 27px; }
+  .cartel-page { display: none; }
+  .id-hero { margin-top: 32px; }
+  .id-concept li { background: none; padding: 0; }
+  .id-concept { gap: 28px; }
+  .id-versions { gap: 24px 16px; }
+  .id-regles { gap: 12px; }
+  .id-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .salle-page .wave-line { display: none; }
+}
+@media (max-width: 700px) {
+  /* Grandes planches : on les fait défiler du doigt, pour qu'elles restent lisibles */
+  .id-planche-wrap { overflow-x: auto; margin: 0 -24px; padding: 0 24px; -webkit-overflow-scrolling: touch; }
+  .id-planche-wrap .id-planche { width: 760px; max-width: none; display: block; }
+}
+
+/* Pied de page mobile : version courte */
+@media (max-width: 700px) {
+  .footer__in { gap: 28px; }
+  .footer__cta { gap: 20px; padding-bottom: 28px; }
+  .footer__title { font-size: 28px; line-height: 34px; letter-spacing: -0.6px; }
+  .footer__cta-text { padding-top: 0; }
+  .footer__cta-text p { display: none; }
+  .footer__buttons { flex-direction: row; gap: 10px; }
+  .footer__buttons .btn { width: auto; flex: 1; padding-left: 12px; padding-right: 12px; }
+  .footer__info { gap: 4px; }
+  .footer__info .footer__label, .footer__info > div:nth-child(3) { display: none; }
+  .footer__info > div:nth-child(2) { display: flex; flex-direction: column; gap: 2px; }
+  .footer__strong, .footer__info a { font-size: 15px; line-height: 22px; }
+  .footer__bar { flex-direction: row !important; flex-wrap: wrap; align-items: center !important; justify-content: space-between; gap: 12px 16px !important; padding-top: 20px; }
+  .footer__id { flex-direction: row !important; gap: 0 !important; }
+  .footer__id .footer__muted { display: none; }
+  .footer__links { flex-direction: row !important; gap: 20px !important; }
+  .footer__links a:last-child { display: none; }
+  .footer__copy { width: 100%; font-size: 12px; }
+}
+
+/* ───── Mobile, passe 2 : rythme de 8, zones tactiles, premier écran, texte fluide ───── */
+.hero__text-court { display: none; }
+@media (max-width: 700px) {
+  :root { --m: 24px; }
+  html { scroll-padding-top: 72px; }
+
+  /* Une seule marge à gauche et à droite, partout */
+  .header { padding-left: var(--m); padding-right: var(--m); height: 72px; }
+  .section, .footer { padding-left: var(--m); padding-right: var(--m); }
+  .salle-page { padding-left: var(--m); padding-right: var(--m); }
+
+  /* Texte de lecture : 17px, interligne 1,6, lignes courtes */
+  body { font-size: 17px; line-height: 1.6; }
+  .section__head p, .muted, .journey p, .step p { font-size: 17px; line-height: 1.6; max-width: 38ch; }
+  .title { font-size: clamp(28px, 8.4vw, 34px); line-height: 1.15; }
+  .section { padding-top: 80px; padding-bottom: 80px; }
+  .section__head { margin-bottom: 40px; }
+
+  /* Zones tactiles : 44 px minimum, 8 px entre elles */
+  .btn { min-height: 48px; }
+  .menu-mobile a, .menu-mobile button { min-height: 48px; display: flex; align-items: center; }
+  .footer__info a, .footer__links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__links { gap: 8px !important; }
+  .footer__links a { padding: 0 8px; }
+  .outils__liste { gap: 8px; }
+  .outils__liste li { padding: 8px 16px; }
+
+  /* Premier écran : tient dans l'écran, dit qui je suis, laisse voir la suite */
+  .hero-cadre .hero { min-height: calc(100svh - 72px); display: flex; align-items: center; padding: 24px var(--m) 48px; }
+  .hero__content { width: 100%; gap: 24px; }
+  .hero__portrait { max-width: 88px; }
+  .hero__texte { gap: 16px; }
+  .hero-cadre .hero__title { font-size: clamp(32px, 9.6vw, 40px); }
+  .hero__text-long { display: none; }
+  .hero__text-court { display: inline; }
+  .hero__text { font-size: 17px; line-height: 1.55; max-width: 30ch; }
+  .hero__actions { margin-top: 8px; gap: 8px; }
+  .hero__proof { display: block; font-size: 13px; line-height: 20px; color: var(--texte-2); max-width: 30ch; margin-top: 8px; }
+}
+
+@media (max-width: 700px) {
+  .teaser .lead, .chapitre .lead { font-size: 19px; line-height: 1.55; max-width: 34ch; }
+  .cartel { padding-left: 0; }
+  .certifs .cartel { margin-top: 16px; }
+}
+
+/* ───── Mobile, passe 3 : en-tête qui se range, menu plein écran, pastille, mouvement discret ───── */
+.pastille { display: none; }
+@media (max-width: 700px) {
+  .header { transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1), background 0.3s ease; will-change: transform; }
+  .header--cache { transform: translateY(-100%); }
+  .header--menu { will-change: auto; backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--fond); transform: none; }
+  .header__wave { display: none; }
+
+  /* Menu plein écran : de grands liens faciles à toucher */
+  html.menu-ouvert, html.menu-ouvert body { overflow: hidden; }
+  .menu-toggle, .header--menu .logo { position: relative; z-index: 40; }
+  .menu-mobile { position: fixed; inset: 0; top: 0; padding: 104px var(--m) 40px; align-content: start; gap: 0; background: var(--fond); border: 0; box-shadow: none; z-index: 30; animation: menu-entree 0.28s ease-out; }
+  .menu-mobile a { font-size: 32px; line-height: 1.2; letter-spacing: -0.6px; min-height: 72px; border-bottom: 1px solid var(--bordure); }
+  .menu-mobile button { margin-top: 24px; min-height: 48px; font-size: 16px; }
+  @keyframes menu-entree { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Pastille « Me contacter » : au pouce, discrète, après le premier écran */
+  .pastille { display: inline-flex; align-items: center; justify-content: center; position: fixed; left: var(--m); bottom: 20px; z-index: 50; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--rose); color: #fff; font: 600 16px/24px 'Hanken Grotesk', system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity 0.3s ease-out, transform 0.3s ease-out; }
+  .pastille--on { opacity: 1; transform: none; pointer-events: auto; }
+  .pastille:active { transform: scale(0.97); }
+
+}
+@media (prefers-reduced-motion: reduce), (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .header, .pastille, .menu-mobile { transition: none; animation: none; }
+}
+html[data-calme="true"] .header, html[data-calme="true"] .pastille, html[data-calme="true"] .menu-mobile { transition: none; animation: none; }

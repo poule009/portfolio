@@ -32,9 +32,29 @@ export default function Header() {
   const [actif, setActif] = useState('')
   const calme = useCalme()
   const [menu, setMenu] = useState(false)
+  const [cache, setCache] = useState(false)
   const route = useRoute()
   const surAccueil = route.nom === 'accueil'
   useEffect(() => { setMenu(false) }, [route.nom, route.id])
+
+  // Téléphone : l'en-tête se range quand on descend et revient quand on remonte
+  useEffect(() => {
+    let dernier = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - dernier) < 8) return
+      setCache(y > dernier && y > 120)
+      dernier = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Menu ouvert : on bloque le défilement de la page derrière
+  useEffect(() => {
+    document.documentElement.classList.toggle('menu-ouvert', menu)
+    return () => document.documentElement.classList.remove('menu-ouvert')
+  }, [menu])
 
   // Repère la section affichée pour souligner le bon lien
   useEffect(() => {
@@ -77,7 +97,7 @@ export default function Header() {
   const sombre = theme === 'dark'
 
   return (
-    <header className="header">
+    <header className={`header${cache && !menu ? ' header--cache' : ''}${menu ? ' header--menu' : ''}`}>
       <div className="header__wave" aria-hidden="true">
         <svg viewBox="0 0 2880 10" preserveAspectRatio="none">
           <path d={LIGNE_EAU} fill="none" style={{ stroke: 'rgba(var(--eau-rgb), 0.3)' }} strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
