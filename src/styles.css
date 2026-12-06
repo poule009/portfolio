@@ -1220,19 +1220,25 @@ html[data-calme="true"] .hero-cadre { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18
 }
 html[data-calme="true"] .header, html[data-calme="true"] .pastille, html[data-calme="true"] .menu-mobile { transition: none; animation: none; }
 
-/* Mobile : écrans des études de cas bien rangés, carrousel avec flèches sous l'image */
+/* Mobile : écrans des études de cas bien rangés */
 @media (max-width: 700px) {
   .etape__ecrans { gap: 24px 16px; }
   .etape__ecrans figure, .etape__ecrans--large figure { flex: 0 0 calc(50% - 8px); max-width: none; }
   .etape__ecrans--large figure { flex-basis: 100%; }
-  .carrousel { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
-  .carrousel__piste { grid-column: 1 / -1; grid-row: 1; }
-  .carrousel__piste figure { padding: 0; }
-  .carrousel__fleche:first-of-type { grid-row: 2; grid-column: 1; justify-self: end; }
-  .carrousel__fleche:last-of-type { grid-row: 2; grid-column: 2; justify-self: start; }
-  .carrousel__fleche { width: 48px; height: 48px; }
-  .carrousel__lien { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; }
   .etape:has(.carrousel) { gap: 32px; }
+}
+/* Carrousels : les flèches sont centrées sur l'image (la légende fait 28 px de haut), pas sur l'ensemble */
+.carrousel__piste figcaption, .carrousel--planches figcaption { margin-top: 12px; line-height: 16px; height: 16px; }
+@media (min-width: 701px) { .carrousel__fleche { margin-top: -28px; } }
+@media (max-width: 700px) {
+  .carrousel { position: relative; display: block; }
+  .carrousel__piste figure { padding: 0; }
+  .carrousel__fleche { position: absolute; top: calc((100% - 28px) / 2); transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; background: rgba(var(--fond-rgb), 0.92); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); }
+  .carrousel__fleche:first-of-type { left: 8px; }
+  .carrousel__fleche:last-of-type { right: 8px; }
+  .carrousel__fleche:hover:not(:disabled) { transform: translateY(-50%); }
+  .carrousel__lien { display: flex; margin-top: 16px; }
+}
 }
 
 /* Flèches : le dessin est centré exactement dans le rond */
