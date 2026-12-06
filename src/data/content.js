@@ -5,6 +5,7 @@
 export const projets = [
   {
     id: 'jang-ia',
+    famille: 'ux', // filtre de la page Projets : 'ux' ou 'identite'
     categorie: 'Étude de cas · UX/UI',
     annee: '2026',
     titre: 'Jàng IA',
@@ -34,6 +35,7 @@ export const projets = [
   },
   {
     id: 'ker',
+    famille: 'ux', // filtre de la page Projets : 'ux' ou 'identite'
     categorie: 'Concept UI · App mobile',
     annee: '2026',
     titre: 'Kër',
@@ -64,6 +66,7 @@ export const projets = [
   },
   {
     id: 'aira-design',
+    famille: 'identite', // filtre de la page Projets : 'ux' ou 'identite'
     type: 'identite',
     categorie: 'Identité visuelle · Logo et charte',
     annee: '2026',
@@ -111,6 +114,7 @@ export const projets = [
   },
   {
     id: 'aira-site',
+    famille: 'ux', // filtre de la page Projets : 'ux' ou 'identite'
     type: 'identite',
     categorie: 'Site web · Wireframes et maquettes',
     annee: '2026',
@@ -144,6 +148,7 @@ export const projets = [
   },
   {
     id: 'jang-identite',
+    famille: 'identite', // filtre de la page Projets : 'ux' ou 'identite'
     type: 'identite',
     categorie: 'Identité visuelle · Logo et charte',
     annee: '2026',
@@ -192,6 +197,7 @@ export const projets = [
   },
   {
     id: 'vagues-logo',
+    famille: 'identite', // filtre de la page Projets : 'ux' ou 'identite'
     type: 'identite',
     categorie: 'Identité visuelle · Logo et charte',
     annee: '2026',

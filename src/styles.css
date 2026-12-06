@@ -1219,3 +1219,40 @@ html[data-calme="true"] .hero-cadre { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18
   .header, .pastille, .menu-mobile { transition: none; animation: none; }
 }
 html[data-calme="true"] .header, html[data-calme="true"] .pastille, html[data-calme="true"] .menu-mobile { transition: none; animation: none; }
+
+/* Mobile : écrans des études de cas bien rangés, carrousel avec flèches sous l'image */
+@media (max-width: 700px) {
+  .etape__ecrans { gap: 24px 16px; }
+  .etape__ecrans figure, .etape__ecrans--large figure { flex: 0 0 calc(50% - 8px); max-width: none; }
+  .etape__ecrans--large figure { flex-basis: 100%; }
+  .carrousel { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .carrousel__piste { grid-column: 1 / -1; grid-row: 1; }
+  .carrousel__piste figure { padding: 0; }
+  .carrousel__fleche:first-of-type { grid-row: 2; grid-column: 1; justify-self: end; }
+  .carrousel__fleche:last-of-type { grid-row: 2; grid-column: 2; justify-self: start; }
+  .carrousel__fleche { width: 48px; height: 48px; }
+  .carrousel__lien { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; }
+  .etape:has(.carrousel) { gap: 32px; }
+}
+
+/* Flèches : le dessin est centré exactement dans le rond */
+.carrousel__fleche { display: inline-grid; place-items: center; padding: 0; line-height: 0; }
+.carrousel__fleche svg { display: block; }
+.aira__saisie button { display: inline-grid; place-items: center; padding: 0; line-height: 0; }
+
+/* Page Projets : filtres */
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 48px; }
+.filtres__puce { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--bordure); border-radius: 999px; background: var(--surface); color: var(--encre); font: 600 15px/20px 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer; transition: background 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out; }
+.filtres__puce:hover { border-color: var(--encre); }
+.filtres__puce.is-actif { background: var(--encre); border-color: var(--encre); color: var(--fond); }
+.filtres__nb { font-weight: 500; opacity: 0.6; }
+@media (max-width: 700px) {
+  .filtres { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--m) * -1) 32px; padding: 0 var(--m); scrollbar-width: none; }
+  .filtres::-webkit-scrollbar { display: none; }
+  .filtres__puce { flex: none; }
+}
+html[data-calme="true"] .filtres__puce { transition: none; }
+@media (max-width: 700px) {
+  .expo { padding: 40px var(--m) 0; }
+  .expo__tete { margin-bottom: 24px; }
+}

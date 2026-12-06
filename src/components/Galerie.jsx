@@ -14,6 +14,12 @@ const FORMATS = [
   { w: 360, ratio: '1 / 1' },
 ]
 
+const FILTRES = [
+  { id: 'tout', texte: 'Tout' },
+  { id: 'ux', texte: 'UX/UI' },
+  { id: 'identite', texte: 'Identités visuelles' },
+]
+
 function Silhouettes() {
   return (
     <>
@@ -27,6 +33,8 @@ export default function Galerie() {
   const calme = useCalme()
   const [sortie, setSortie] = useState(false)
   const verrou = useRef(false)
+  const [filtre, setFiltre] = useState('tout')
+  const compte = (f) => (f === 'tout' ? projets.length : projets.filter((p) => p.famille === f).length)
 
   // Au clic : la galerie s'efface en douceur, puis la page du projet apparaît en fondu
   const entrer = (e, p) => {
@@ -44,8 +52,22 @@ export default function Galerie() {
         <SectionLabel>Projets</SectionLabel>
         <h1 className="title">Six salles, six histoires.</h1>
       </div>
+      <div className="filtres" role="group" aria-label="Filtrer les projets">
+        {FILTRES.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            className={`filtres__puce${filtre === f.id ? ' is-actif' : ''}`}
+            aria-pressed={filtre === f.id}
+            onClick={() => setFiltre(f.id)}
+          >
+            {f.texte} <span className="filtres__nb">{compte(f.id)}</span>
+          </button>
+        ))}
+      </div>
       <ul className="expo__mur">
         {projets.map((p, i) => {
+          if (filtre !== 'tout' && p.famille !== filtre) return null
           const f = FORMATS[i % FORMATS.length]
           return (
             <li key={p.id} className="piece" style={{ '--w': `${f.w}px`, '--ratio': f.ratio, '--i': i }}>

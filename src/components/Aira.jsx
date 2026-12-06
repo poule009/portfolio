@@ -79,7 +79,7 @@ export default function Aira() {
           </div>
           <form className="aira__saisie" onSubmit={envoyer}>
             <input type="text" value={saisie} onChange={(e) => setSaisie(e.target.value)} placeholder="Écrivez votre question…" aria-label="Votre question" />
-            <button type="submit" aria-label="Envoyer" disabled={!saisie.trim()}>→</button>
+            <button type="submit" aria-label="Envoyer" disabled={!saisie.trim()}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
           </form>
         </section>
       )}

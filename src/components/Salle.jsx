@@ -50,7 +50,7 @@ function Carrousel({ p, ecrans = p.ecransFormateurs || [], ratio = '16 / 10', le
   const fin = piste.current ? pos >= piste.current.scrollWidth - piste.current.clientWidth - 4 : false;
   return (
     <div className="carrousel">
-      <button className="carrousel__fleche" onClick={() => aller(-1)} disabled={pos <= 0} aria-label="Écrans précédents">←</button>
+      <button className="carrousel__fleche" onClick={() => aller(-1)} disabled={pos <= 0} aria-label="Écrans précédents"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
       <div className="carrousel__piste" ref={piste} onScroll={suivre} style={{ '--n': parPage }}>
         {ecrans.map((src, n) => (
           <figure key={src}>
@@ -59,7 +59,7 @@ function Carrousel({ p, ecrans = p.ecransFormateurs || [], ratio = '16 / 10', le
           </figure>
         ))}
       </div>
-      <button className="carrousel__fleche" onClick={() => aller(1)} disabled={fin} aria-label="Écrans suivants">→</button>
+      <button className="carrousel__fleche" onClick={() => aller(1)} disabled={fin} aria-label="Écrans suivants"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
       {p.prototypeFormateurs && (
         <a className="btn btn--secondary carrousel__lien" href={p.prototypeFormateurs} target="_blank" rel="noopener noreferrer">
           Tester le back-office ↗
@@ -83,7 +83,7 @@ function CarrouselPlanches({ items }) {
   }
   return (
     <div className="carrousel carrousel--planches">
-      <button className="carrousel__fleche" onClick={() => aller(-1)} disabled={i <= 0} aria-label="Planche précédente">←</button>
+      <button className="carrousel__fleche" onClick={() => aller(-1)} disabled={i <= 0} aria-label="Planche précédente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
       <div className="carrousel__piste" ref={piste} onScroll={suivre} style={{ '--n': 1 }}>
         {items.map((pl) => (
           <figure key={pl.src}>
@@ -92,7 +92,7 @@ function CarrouselPlanches({ items }) {
           </figure>
         ))}
       </div>
-      <button className="carrousel__fleche" onClick={() => aller(1)} disabled={i >= items.length - 1} aria-label="Planche suivante">→</button>
+      <button className="carrousel__fleche" onClick={() => aller(1)} disabled={i >= items.length - 1} aria-label="Planche suivante"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
       <p className="carrousel__compteur plaque__meta">{i + 1} / {items.length}</p>
     </div>
   )
