@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Malick Badiane · Designer UI/UX · Dakar</title>
+    <meta
+      name="description"
+      content="Portfolio de Malick Badiane, designer UI/UX à Dakar. Trouver ce qui bloque, dessiner ce qui coule."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Malick Badiane · Designer UI/UX · Dakar" />
+    <meta property="og:description" content="Trouver ce qui bloque, dessiner ce qui coule. Portfolio de Malick Badiane, designer UI/UX à Dakar." />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content="https://poule009.github.io/portfolio/og.jpg" />
+    <meta property="og:url" content="https://poule009.github.io/portfolio/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://poule009.github.io/portfolio/og.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Poppins:wght@400;500&family=Chakra+Petch:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Applique le thème avant l'affichage pour éviter un flash
+      try {
+        var t = localStorage.getItem('theme')
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
+    <script>
+      // Mode calme (réglage du système ou choix de la personne), appliqué avant l'affichage
+      try {
+        var c = localStorage.getItem('calme')
+        var calme = c === '1' || (c !== '0' && matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.dataset.calme = calme ? 'true' : 'false'
+      } catch (e) {
+        document.documentElement.dataset.calme = 'false'
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
