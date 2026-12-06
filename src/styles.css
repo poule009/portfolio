@@ -1024,3 +1024,7 @@ html[data-calme="true"] .hero-cadre { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18
   .hero__content { grid-template-columns: minmax(0, 1fr) var(--pw); }
   .hero-cadre .hero__title { font-size: clamp(30px, calc((100vw - 390px - var(--pw)) / 11), 66px); }
 }
+
+/* Logo : nom complet sur deux lignes, en Nunito Bold (voir la charte du logo) */
+.logo { gap: 10px; }
+.logo__nom { font-family: 'Nunito', 'Hanken Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 15px; line-height: 1.14; letter-spacing: 0; }

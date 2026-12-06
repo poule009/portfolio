@@ -42,7 +42,7 @@ export default function Galerie() {
     <section className={`expo ${sortie ? 'is-sortie' : ''}`}>
       <div className="expo__tete">
         <SectionLabel>Projets</SectionLabel>
-        <h1 className="title">Cinq salles, cinq histoires.</h1>
+        <h1 className="title">Six salles, six histoires.</h1>
       </div>
       <ul className="expo__mur">
         {projets.map((p, i) => {
