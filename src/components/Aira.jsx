@@ -42,6 +42,21 @@ export default function Aira() {
     window.location.hash = VISITE[i].href
   }
 
+  // Téléphone : Aira s'ouvre depuis le menu du bas
+  useEffect(() => {
+    const basculer = () => setOuvert((o) => !o)
+    const fermer = () => setOuvert(false)
+    window.addEventListener('aira:basculer', basculer)
+    window.addEventListener('hashchange', fermer)
+    return () => {
+      window.removeEventListener('aira:basculer', basculer)
+      window.removeEventListener('hashchange', fermer)
+    }
+  }, [])
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('aira:etat', { detail: ouvert }))
+  }, [ouvert])
+
   // Le dernier message reste toujours visible
   useEffect(() => {
     const f = filRef.current

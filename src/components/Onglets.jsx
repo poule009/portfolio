@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { useRoute } from '../router.js'
 import { useCalme } from '../motion.js'
 
@@ -14,7 +14,15 @@ export default function Onglets() {
   const { nom } = useRoute()
   const calme = useCalme()
   const ici = nom === 'projet' ? 'projets' : nom
-  const i = Math.max(0, ONGLETS.findIndex((o) => o.route === ici))
+  // Aira occupe la case du milieu : la goutte saute par-dessus
+  const rang = Math.max(0, ONGLETS.findIndex((o) => o.route === ici))
+  const i = rang < 2 ? rang : rang + 1
+  const [aira, setAira] = useState(false)
+  useEffect(() => {
+    const suivreAira = (e) => setAira(e.detail)
+    window.addEventListener('aira:etat', suivreAira)
+    return () => window.removeEventListener('aira:etat', suivreAira)
+  }, [])
   const goutte = useRef(null)
   const avant = useRef(i)
   const [sens, setSens] = useState('droite')
@@ -59,8 +67,15 @@ export default function Onglets() {
   return (
     <nav className="onglets" aria-label="Navigation" onFocus={() => setCachee(false)}>
       <span ref={goutte} className={`onglets__goutte vers-${sens}`} style={{ '--i': pos }} aria-hidden="true" />
-      {ONGLETS.map((o) => (
-        <a key={o.route} href={o.href} onClick={(e) => {
+      {ONGLETS.map((o, n) => (
+        <Fragment key={o.route}>
+        {n === 2 && (
+          <button type="button" className="onglets__aira" aria-expanded={aira} aria-label="Parler à Aira" onClick={() => window.dispatchEvent(new Event('aira:basculer'))}>
+            <span><img src="images/logo/aira.svg" alt="" width="24" height="24" /></span>
+            Aira
+          </button>
+        )}
+        <a href={o.href} onClick={(e) => {
           // Toucher l'onglet déjà ouvert ramène en haut, comme dans les applications
           if (nom !== o.route) return
           e.preventDefault()
@@ -72,6 +87,7 @@ export default function Onglets() {
           </span>
           {o.texte}
         </a>
+        </Fragment>
       ))}
     </nav>
   )

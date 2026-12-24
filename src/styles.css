@@ -1305,7 +1305,7 @@ html[data-calme="true"] .porte__battant, html[data-calme="true"] .porte__guide, 
   .header__actions .menu-toggle, .header__cta { display: none !important; }
   .header__actions .theme-toggle:nth-of-type(2) { display: inline-flex; }
 
-  .onglets { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 54; height: var(--bas); padding: 6px 8px env(safe-area-inset-bottom, 0px); background: var(--fond); border-top: 1px solid var(--bordure); }
+  .onglets { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 54; height: var(--bas); padding: 6px 8px env(safe-area-inset-bottom, 0px); background: var(--fond); border-top: 1px solid var(--bordure); }
   .onglets a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--texte-2); -webkit-tap-highlight-color: transparent; }
   .onglets a span { display: grid; place-items: center; width: 56px; height: 32px; border-radius: 999px; transition: background 0.2s ease-out; }
   .onglets a.is-ici { color: var(--encre); font-weight: 700; }
@@ -1425,7 +1425,7 @@ html[data-calme="true"] .aira__bouton, html[data-calme="true"] .onglets a span {
 @media (max-width: 700px) {
   :root { --bas: calc(84px + env(safe-area-inset-bottom, 0px)); }
   .onglets { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); height: 64px; padding: 6px; gap: 0; border: 1px solid var(--bordure); border-radius: 999px; background: rgba(var(--fond-rgb), 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14); }
-  .onglets__goutte { --l: calc((100% - 12px) / 4); display: block; position: absolute; top: 6px; bottom: 6px; left: calc(6px + var(--i) * var(--l)); right: calc(6px + (3 - var(--i)) * var(--l)); border-radius: 999px; background: var(--encre); }
+  .onglets__goutte { --l: calc((100% - 12px) / 5); display: block; position: absolute; top: 6px; bottom: 6px; left: calc(6px + var(--i) * var(--l)); right: calc(6px + (4 - var(--i)) * var(--l)); border-radius: 999px; background: var(--encre); }
   .onglets__goutte.vers-droite { transition: right 0.3s cubic-bezier(0.3, 1.25, 0.5, 1), left 0.46s cubic-bezier(0.55, 0, 0.3, 1.2) 0.08s; }
   .onglets__goutte.vers-gauche { transition: left 0.3s cubic-bezier(0.3, 1.25, 0.5, 1), right 0.46s cubic-bezier(0.55, 0, 0.3, 1.2) 0.08s; }
   .onglets a { position: relative; z-index: 1; justify-content: center; gap: 0; }
@@ -1569,3 +1569,18 @@ html[data-calme="true"] .hero__flot img { animation: none; transform: rotate(var
 html[data-calme="true"] .pastille { transition: none; }
 /* La flèche ne couvre plus le lien LinkedIn */
 @media (max-width: 700px) { .footer__links { margin-right: 60px; } }
+
+/* Téléphone : Aira vit dans le menu ; « Me contacter » ne sort que quand le menu se cache */
+@media (max-width: 700px) {
+  .aira__bouton { display: none; }
+  .onglets button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: var(--texte-2); font: inherit; font-size: 12px; line-height: 16px; font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .onglets button span { display: grid; place-items: center; height: 28px; }
+  .onglets button img { border-radius: 7px; }
+  .onglets button[aria-expanded="true"] { color: var(--encre); font-weight: 700; }
+  .pastille--on { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(16px); }
+  .barre-cachee .pastille--on { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+  .pastille { bottom: calc(15px + env(safe-area-inset-bottom, 0px)); transition: opacity 0.25s ease-out, transform 0.25s ease-out, visibility 0.25s; }
+  .haut, body:has(.contact-page) .haut, body:has(.apropos) .haut { bottom: calc(var(--bas) + 10px); }
+  .barre-cachee .haut { bottom: calc(15px + env(safe-area-inset-bottom, 0px)); }
+}
+html[data-calme="true"] .pastille { transition: none; }
