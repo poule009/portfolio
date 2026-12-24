@@ -129,7 +129,7 @@ function ecouter(m) {
   voix.cancel(); lu = m
   // Phrase par phrase : certains navigateurs coupent les textes trop longs
   const phrases = m.content.replace(/https?:\/\/\S+/g, 'lien').replace(/[*#`_]/g, '').replace(/^\s*[-•]\s*/gm, '')
-    .split(/(?<=[.!?:;])\s+|\n+/).filter((p) => p.trim())
+    .replace(/([.!?:;])\s+/g, '$1\n').split(/\n+/).filter((p) => p.trim())
   const francaise = voix.getVoices().find((v) => v.lang.toLowerCase().startsWith('fr'))
   phrases.forEach((phrase, i) => {
     const u = new SpeechSynthesisUtterance(phrase)
