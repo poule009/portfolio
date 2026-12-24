@@ -40,7 +40,8 @@ input,textarea{font:inherit;color:inherit;background:var(--surface);border:1px s
 .msg{margin:0;padding:10px 14px;border-radius:16px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.aira{background:var(--fond);border:1px solid var(--bordure);align-self:flex-start}
 .msg.moi{background:var(--encre);color:var(--fond);align-self:flex-end}
-.copier{align-self:flex-start;border:0;background:none;color:var(--texte-2);font-size:14px;margin-top:-10px;padding:0 14px}
+.actions{display:flex;margin-top:-10px}
+.actions button{border:0;background:none;color:var(--texte-2);font-size:14px;min-height:44px;padding:0 14px}
 .vide{margin:auto 0;display:grid;gap:8px;justify-items:start}
 .vide p{margin:0 0 8px;font-size:20px;font-weight:600}
 .vide button{text-align:left;border-radius:16px}
@@ -120,6 +121,25 @@ function bouton(texte, classe, action) {
   b.type = 'button'; b.textContent = texte; b.className = classe; b.onclick = action
   return b
 }
+// Lecture à voix haute par l'appareil lui-même (gratuit, sans quota)
+const voix = window.speechSynthesis
+let lu = null
+function taire() { if (!voix) return; lu = null; voix.cancel(); dessiner() }
+function ecouter(m) {
+  voix.cancel(); lu = m
+  // Phrase par phrase : certains navigateurs coupent les textes trop longs
+  const phrases = m.content.replace(/https?:\/\/\S+/g, 'lien').replace(/[*#`_]/g, '').replace(/^\s*[-•]\s*/gm, '')
+    .split(/(?<=[.!?:;])\s+|\n+/).filter((p) => p.trim())
+  const francaise = voix.getVoices().find((v) => v.lang.toLowerCase().startsWith('fr'))
+  phrases.forEach((phrase, i) => {
+    const u = new SpeechSynthesisUtterance(phrase)
+    u.lang = 'fr-FR'; if (francaise) u.voice = francaise
+    if (i === phrases.length - 1) u.onend = () => { if (lu === m) { lu = null; dessiner() } }
+    voix.speak(u)
+  })
+  dessiner()
+}
+
 function dessiner() {
   const zone = $('fil')
   zone.textContent = ''
@@ -134,7 +154,12 @@ function dessiner() {
     p.className = 'msg ' + (m.role === 'user' ? 'moi' : 'aira')
     p.textContent = m.content + (m.photos ? `\n(${m.photos} photo${m.photos > 1 ? 's' : ''})` : '')
     zone.append(p)
-    if (m.role === 'assistant' && !m.panne) zone.append(bouton('Copier', 'copier', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(m.content); b.textContent = 'Copié' } catch { b.textContent = 'Copie impossible' } }))
+    if (m.role === 'assistant' && !m.panne) {
+      const actions = document.createElement('div'); actions.className = 'actions'
+      if (voix) actions.append(bouton(m === lu ? 'Arrêter' : 'Écouter', '', () => (m === lu ? taire() : ecouter(m))))
+      actions.append(bouton('Copier', '', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(m.content); b.textContent = 'Copié' } catch { b.textContent = 'Copie impossible' } }))
+      zone.append(actions)
+    }
   }
   if (attente) { const p = document.createElement('p'); p.className = 'msg aira'; p.textContent = 'Aira écrit…'; zone.append(p) }
   zone.scrollTop = zone.scrollHeight
@@ -177,6 +202,7 @@ $('porte').onsubmit = async (e) => {
   b.disabled = false
 }
 $('saisie').onsubmit = async (e) => {
+  if (lu) taire()
   e.preventDefault()
   const texte = $('question').value.trim() || (photos.length ? 'Que penses-tu de cette image ?' : '')
   if (!texte || attente) return
@@ -206,8 +232,8 @@ $('fichier').onchange = async (e) => {
   }
   e.target.value = ''; apercus()
 }
-$('nouveau').onclick = () => { if (confirm('Effacer cette discussion ?')) { fil = []; sauver(); dessiner() } }
-$('sortir').onclick = () => { code = null; garder('aira-code', null); ecran() }
+$('nouveau').onclick = () => { if (confirm('Effacer cette discussion ?')) { taire(); fil = []; sauver(); dessiner() } }
+$('sortir').onclick = () => { taire(); code = null; garder('aira-code', null); ecran() }
 apercus(); ecran()
 </script>
 </body>
