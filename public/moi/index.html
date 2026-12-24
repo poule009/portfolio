@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<title>Aira</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Aira">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#202124" media="(prefers-color-scheme: dark)">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#fff;--surface:#fff;--gris:#f1f3f4;--encre:#202124;--texte-2:#5f6368;--bordure:#dadce0;--rose:#d81e5b;--rose-survol:#b8174c}
+@media (prefers-color-scheme:dark){:root{--fond:#202124;--surface:#292a2d;--gris:#2d2e31;--encre:#e8eaed;--texte-2:#9aa0a6;--bordure:#3c4043}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--fond);color:var(--encre);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif}
+[hidden]{display:none!important}
+.app{height:100dvh;display:flex;flex-direction:column;max-width:720px;margin:0 auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--bordure);min-height:60px}
+header img{width:32px;height:32px;border-radius:8px}
+header strong{flex:1}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1px solid var(--bordure);background:var(--surface);border-radius:999px;padding:8px 16px}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--encre);outline-offset:2px}
+.principal{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:600}
+.principal:hover:not(:disabled){background:var(--rose-survol)}
+input,textarea{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--bordure);width:100%}
+.porte{margin:auto;width:100%;max-width:360px;padding:24px;display:grid;gap:12px;text-align:center}
+.porte img{width:72px;height:72px;border-radius:18px;margin:auto}
+.porte h1{font-size:24px;margin:0}
+.porte p{margin:0;color:var(--texte-2)}
+.porte label{text-align:left;font-weight:600;font-size:14px}
+.porte input{min-height:48px;border-radius:12px;padding:8px 14px}
+.erreur{color:var(--encre)!important;background:var(--gris);border-radius:12px;padding:10px 14px}
+#fil{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{margin:0;padding:10px 14px;border-radius:16px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.aira{background:var(--fond);border:1px solid var(--bordure);align-self:flex-start}
+.msg.moi{background:var(--encre);color:var(--fond);align-self:flex-end}
+.copier{align-self:flex-start;border:0;background:none;color:var(--texte-2);font-size:14px;margin-top:-10px;padding:0 14px}
+.vide{margin:auto 0;display:grid;gap:8px;justify-items:start}
+.vide p{margin:0 0 8px;font-size:20px;font-weight:600}
+.vide button{text-align:left;border-radius:16px}
+form.saisie{border-top:1px solid var(--bordure);padding:8px 12px}
+#apercus{display:flex;gap:8px;padding:0 0 8px}
+.apercu{position:relative;width:64px;height:64px}
+.apercu img{width:100%;height:100%;object-fit:cover;border-radius:12px;border:1px solid var(--bordure)}
+.apercu button{position:absolute;top:-6px;right:-6px;width:28px;min-height:28px;height:28px;padding:0;line-height:1}
+.ligne{display:flex;gap:8px;align-items:flex-end}
+.rond{width:44px;flex:none;padding:0;display:grid;place-items:center}
+textarea{resize:none;min-height:44px;max-height:140px;border-radius:22px;padding:9px 16px}
+</style>
+</head>
+<body>
+<main class="app">
+  <form class="porte" id="porte" hidden>
+    <img src="icone-192.png" alt="">
+    <h1>Aira</h1>
+    <p>Ton assistante personnelle.</p>
+    <label for="code">Ton code secret</label>
+    <input id="code" type="password" autocomplete="current-password" required>
+    <p class="erreur" id="porte-erreur" role="alert" hidden></p>
+    <button class="principal" type="submit">Entrer</button>
+  </form>
+
+  <header id="tete" hidden>
+    <img src="icone-192.png" alt="">
+    <strong>Aira</strong>
+    <button type="button" id="nouveau">Nouveau</button>
+    <button type="button" id="sortir">Verrouiller</button>
+  </header>
+  <div id="fil" aria-live="polite" hidden></div>
+  <form class="saisie" id="saisie" hidden>
+    <div id="apercus"></div>
+    <div class="ligne">
+      <button type="button" class="rond" id="photo" aria-label="Joindre une photo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>
+      </button>
+      <textarea id="question" rows="1" placeholder="Écris à Aira" aria-label="Ton message" maxlength="4000"></textarea>
+      <button type="submit" class="principal" id="envoyer">Envoyer</button>
+    </div>
+    <input type="file" id="fichier" accept="image/*" multiple hidden>
+  </form>
+</main>
+<script>
+const RELAIS = 'https://aira.elhadjimalickaidara69.workers.dev'
+const DEPARTS = ['Donne ton avis sur mon écran (je joins une photo)', 'Écris un message pour relancer un recruteur', 'Aide-moi à trouver des idées pour un logo']
+const $ = (id) => document.getElementById(id)
+const lire = (c) => { try { return localStorage.getItem(c) } catch { return null } }
+const garder = (c, v) => { try { v === null ? localStorage.removeItem(c) : localStorage.setItem(c, v) } catch {} }
+let code = lire('aira-code')
+let fil = []
+try { fil = JSON.parse(lire('aira-fil')) || [] } catch {}
+let photos = []
+let attente = false
+
+async function appeler(corps) {
+  const r = await fetch(RELAIS, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps), signal: AbortSignal.timeout(45000) })
+  const d = await r.json()
+  if (!r.ok) throw new Error(d.erreur || 'indisponible')
+  return d
+}
+const MESSAGES = {
+  code: 'Ce code n’est pas le bon.',
+  quota: 'La limite gratuite est atteinte. Réessaie dans une minute ; si ça continue, réessaie demain.',
+  'non configuré': 'Le code secret n’est pas encore enregistré dans Cloudflare (10 caractères au minimum).',
+}
+const expliquer = (e) => MESSAGES[e.message] || 'Je n’arrive pas à répondre. Vérifie ta connexion internet, puis réessaie.'
+
+function ecran() {
+  $('porte').hidden = !!code
+  for (const id of ['tete', 'fil', 'saisie']) $(id).hidden = !code
+  if (code) dessiner()
+}
+function bouton(texte, classe, action) {
+  const b = document.createElement('button')
+  b.type = 'button'; b.textContent = texte; b.className = classe; b.onclick = action
+  return b
+}
+function dessiner() {
+  const zone = $('fil')
+  zone.textContent = ''
+  if (!fil.length) {
+    const vide = document.createElement('div'); vide.className = 'vide'
+    const titre = document.createElement('p'); titre.textContent = 'On travaille sur quoi ?'
+    vide.append(titre, ...DEPARTS.map((d) => bouton(d, '', () => { $('question').value = d.replace(' (je joins une photo)', ''); if (d.includes('photo')) $('fichier').click(); else $('question').focus(); ajuster() })))
+    zone.append(vide)
+  }
+  for (const m of fil) {
+    const p = document.createElement('p')
+    p.className = 'msg ' + (m.role === 'user' ? 'moi' : 'aira')
+    p.textContent = m.content + (m.photos ? `\n(${m.photos} photo${m.photos > 1 ? 's' : ''})` : '')
+    zone.append(p)
+    if (m.role === 'assistant' && !m.panne) zone.append(bouton('Copier', 'copier', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(m.content); b.textContent = 'Copié' } catch { b.textContent = 'Copie impossible' } }))
+  }
+  if (attente) { const p = document.createElement('p'); p.className = 'msg aira'; p.textContent = 'Aira écrit…'; zone.append(p) }
+  zone.scrollTop = zone.scrollHeight
+  $('envoyer').disabled = attente
+  $('nouveau').disabled = attente || !fil.length
+}
+function apercus() {
+  $('apercus').hidden = !photos.length
+  $('apercus').textContent = ''
+  photos.forEach((url, i) => {
+    const d = document.createElement('div'); d.className = 'apercu'
+    const img = document.createElement('img'); img.src = url; img.alt = 'Photo à envoyer'
+    const x = bouton('×', '', () => { photos.splice(i, 1); apercus() }); x.setAttribute('aria-label', 'Retirer la photo')
+    d.append(img, x); $('apercus').append(d)
+  })
+}
+// Réduit la photo avant envoi : plus rapide et moins lourd
+async function reduire(fichier) {
+  const image = await createImageBitmap(fichier)
+  const echelle = Math.min(1, 1280 / Math.max(image.width, image.height))
+  const c = document.createElement('canvas')
+  c.width = Math.round(image.width * echelle); c.height = Math.round(image.height * echelle)
+  const g = c.getContext('2d')
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(image, 0, 0, c.width, c.height)
+  return c.toDataURL('image/jpeg', 0.8)
+}
+const ajuster = () => { const t = $('question'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px' }
+const sauver = () => { fil = fil.slice(-40); garder('aira-fil', JSON.stringify(fil)) }
+
+$('porte').onsubmit = async (e) => {
+  e.preventDefault()
+  const essai = $('code').value
+  const b = e.submitter; b.disabled = true; $('porte-erreur').hidden = true
+  try {
+    await appeler({ code: essai, verifier: true })
+    code = essai; garder('aira-code', code); $('code').value = ''; ecran()
+  } catch (err) {
+    $('porte-erreur').textContent = expliquer(err); $('porte-erreur').hidden = false
+  }
+  b.disabled = false
+}
+$('saisie').onsubmit = async (e) => {
+  e.preventDefault()
+  const texte = $('question').value.trim() || (photos.length ? 'Que penses-tu de cette image ?' : '')
+  if (!texte || attente) return
+  const envoi = photos
+  const moi = { role: 'user', content: texte, photos: envoi.length || undefined }
+  fil.push(moi); photos = []; $('question').value = ''; ajuster(); apercus(); attente = true; dessiner()
+  try {
+    const messages = fil.filter((m) => !m.panne).map(({ role, content }) => ({ role, content }))
+    const d = await appeler({ code, messages, images: envoi })
+    fil.push({ role: 'assistant', content: d.texte })
+  } catch (err) {
+    if (err.message === 'code') { code = null; garder('aira-code', null) }
+    fil.push({ role: 'assistant', content: expliquer(err), panne: true })
+    moi.panne = true
+    $('question').value = texte; photos = envoi; ajuster(); apercus() // rien n'est perdu : on peut renvoyer
+  }
+  attente = false; sauver(); ecran()
+}
+$('question').oninput = ajuster
+// Sur ordinateur, Entrée envoie ; sur téléphone, Entrée va à la ligne
+$('question').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) { e.preventDefault(); $('saisie').requestSubmit() } }
+$('photo').onclick = () => $('fichier').click()
+$('fichier').onchange = async (e) => {
+  for (const f of [...e.target.files]) {
+    if (photos.length >= 2) break
+    try { photos.push(await reduire(f)) } catch { alert('Je n’arrive pas à lire cette image. Essaie une capture d’écran ou une photo JPG ou PNG.') }
+  }
+  e.target.value = ''; apercus()
+}
+$('nouveau').onclick = () => { if (confirm('Effacer cette discussion ?')) { fil = []; sauver(); dessiner() } }
+$('sortir').onclick = () => { code = null; garder('aira-code', null); ecran() }
+apercus(); ecran()
+</script>
+</body>
+</html>
