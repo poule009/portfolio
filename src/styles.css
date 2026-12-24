@@ -1584,3 +1584,5 @@ html[data-calme="true"] .pastille { transition: none; }
   .barre-cachee .haut { bottom: calc(15px + env(safe-area-inset-bottom, 0px)); }
 }
 html[data-calme="true"] .pastille { transition: none; }
+
+.aira__note { margin: 0; padding: 0 16px 12px; font-size: 12px; line-height: 16px; color: var(--texte-2); }

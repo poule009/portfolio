@@ -367,10 +367,12 @@ export const demande = {
   ],
 }
 
-// Assistant Aira : une base de réponses écrites à la main (aucune IA, aucun serveur).
+// Assistant Aira : réponses écrites à la main, et une IA pour les questions libres
+// quand l'adresse du relais (relais/worker.js) est renseignée. Sinon, ou en cas de panne,
 // Aira lit la question, repère les mots clés (`mots`) et donne la réponse qui correspond le mieux.
 // Pour ajouter un sujet : copier un bloc et changer q (bouton), mots, r (réponse), lien.
 export const aira = {
+  relais: 'https://aira.elhadjimalickaidara69.workers.dev', // adresse du relais Cloudflare, ex. https://aira.xxx.workers.dev
   accueil: 'Bonjour, je suis Aira. Posez-moi une question sur Malick, ou choisissez un sujet ci-dessous.',
   inconnu: 'Je n’ai pas la réponse à celle-là. Je peux vous parler de ses projets, de ses compétences, de sa formation ou de sa disponibilité. Pour tout le reste, le mieux est de lui écrire.',
   savoir: [
