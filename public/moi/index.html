@@ -152,12 +152,12 @@ function dessiner() {
   for (const m of fil) {
     const p = document.createElement('p')
     p.className = 'msg ' + (m.role === 'user' ? 'moi' : 'aira')
-    p.textContent = m.content + (m.photos ? `\n(${m.photos} photo${m.photos > 1 ? 's' : ''})` : '')
+    p.textContent = m.content.replace(/\*\*/g, '') + (m.photos ? `\n(${m.photos} photo${m.photos > 1 ? 's' : ''})` : '')
     zone.append(p)
     if (m.role === 'assistant' && !m.panne) {
       const actions = document.createElement('div'); actions.className = 'actions'
       if (voix) actions.append(bouton(m === lu ? 'Arrêter' : 'Écouter', '', () => (m === lu ? taire() : ecouter(m))))
-      actions.append(bouton('Copier', '', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(m.content); b.textContent = 'Copié' } catch { b.textContent = 'Copie impossible' } }))
+      actions.append(bouton('Copier', '', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(m.content.replace(/\*\*/g, '')); b.textContent = 'Copié' } catch { b.textContent = 'Copie impossible' } }))
       zone.append(actions)
     }
   }
