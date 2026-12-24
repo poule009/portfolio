@@ -16,6 +16,7 @@ export default function SmoothScroll() {
     const tactile = window.matchMedia('(pointer: coarse)').matches
     const lenis = tactile ? null : new Lenis({ lerp: 0.14, wheelMultiplier: 1 })
     const tick = (time) => lenis && lenis.raf(time * 1000)
+    window.__lenis = lenis
     if (lenis) {
       lenis.on('scroll', ScrollTrigger.update)
       gsap.ticker.add(tick)
@@ -43,6 +44,7 @@ export default function SmoothScroll() {
       if (lenis) {
         gsap.ticker.remove(tick)
         lenis.destroy()
+        window.__lenis = null
       }
     }
   }, [calme])

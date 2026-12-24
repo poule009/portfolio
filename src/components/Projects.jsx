@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { SectionLabel } from './Logo.jsx'
 import Reveal from './Reveal.jsx'
 import SplitTitle from './SplitTitle.jsx'
 import { projets } from '../data/content.js'
@@ -30,7 +29,7 @@ function Silhouettes({ couleur, gris }) {
 
 // Aperçu : l'écran « avant » (gris, bloqué) puis, au survol, l'écran « après »
 // est révélé par une vague.
-function Apercu({ projet, actif }) {
+export function Apercu({ projet, actif }) {
   const apresRef = useRef(null)
   const etat = useRef({ p: 0, phase: 0 })
 
@@ -76,7 +75,6 @@ export default function Projects() {
     <section className="section" id="projets">
       <div className="section__head">
         <div>
-          <Reveal><SectionLabel>Projets</SectionLabel></Reveal>
           <SplitTitle className="title">Des problèmes réels, des écrans qui coulent.</SplitTitle>
         </div>
         <Reveal delay={160}>
@@ -100,10 +98,12 @@ export default function Projects() {
                     <Apercu projet={p} actif={actif === i} />
                   </span>
                 </span>
+                <span className={`reflet${actif === i ? ' is-actif' : ''}`} style={{ background: p.couleur }} aria-hidden="true">
+                  {p.image && <img src={p.image} alt="" />}
+                </span>
                 <span className="cartel">
-                  <span className="plaque__num">{String(i + 1).padStart(2, '0')}</span>
                   <span className="cartel__titre">{p.titre}</span>
-                  <span className="plaque__meta">{p.categorie} · {p.annee}</span>
+                  <span className="plaque__meta">{p.categorie}, {p.annee}</span>
                 </span>
               </a>
             </li>

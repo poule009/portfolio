@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { SectionLabel } from './Logo.jsx'
 import Reveal from './Reveal.jsx'
 import SplitTitle from './SplitTitle.jsx'
 import { WaveLine } from './Waves.jsx'
@@ -19,9 +18,8 @@ export function PhotoCadre({ src = 'images/malick.jpg' }) {
         </span>
       </span>
       <figcaption className="cartel">
-        <span className="plaque__num">MB</span>
         <span className="cartel__titre">Malick Badiane</span>
-        <span className="plaque__meta">Designer UI/UX · Dakar</span>
+        <span className="plaque__meta">Designer UI/UX à Dakar</span>
       </figcaption>
     </figure>
   )
@@ -37,9 +35,8 @@ function CertifCadre() {
         </span>
       </span>
       <figcaption className="cartel">
-        <span className="plaque__num">01</span>
         <span className="cartel__titre">Google UX Design</span>
-        <span className="plaque__meta">Certificat · Coursera · novembre 2026</span>
+        <span className="plaque__meta">Certificat Coursera, novembre 2026</span>
       </figcaption>
     </figure>
   )
@@ -53,7 +50,6 @@ export default function Journey() {
       <WaveLine />
       <div className="section__head">
         <div>
-          <Reveal><SectionLabel>Parcours</SectionLabel></Reveal>
           <SplitTitle className="title">Du code au design, grâce aux utilisateurs.</SplitTitle>
         </div>
       </div>
@@ -65,11 +61,11 @@ export default function Journey() {
             et j’ai compris que le problème n’était pas les fonctionnalités.
           </p>
           <ol className="chemin" aria-label="Mon parcours en trois étapes">
-            {CHEMIN.map((c, i) => (
-              <li key={c}><span className="plaque__num">{String(i + 1).padStart(2, '0')}</span>{c}</li>
+            {CHEMIN.map((c) => (
+              <li key={c}>{c}</li>
             ))}
           </ol>
-          <a className="btn btn--secondary" href="#/a-propos">Découvrir mon parcours →</a>
+          <a className="btn btn--secondary" href="#/a-propos">Découvrir mon parcours</a>
         </Reveal>
       </div>
     </section>

@@ -1,127 +1,79 @@
-import { useState } from 'react'
-import { SectionLabel } from './Logo.jsx'
+import { useEffect, useState } from 'react'
 import { contact, demande } from '../data/content.js'
 
-const TOTAL = 5
-
 export default function Contact() {
-  const [etape, setEtape] = useState(1)
-  const [besoin, setBesoin] = useState(null)
-  const [etat, setEtat] = useState('')
-  const [message, setMessage] = useState('')
-  const [nom, setNom] = useState('')
-  const [joindre, setJoindre] = useState('')
+  const [choix, setChoix] = useState(null)
+  const [copie, setCopie] = useState(false)
+  const besoin = demande.besoins.find((b) => b.id === choix)
 
-  const suite = besoin ? besoin.suite : 'projet'
-  const qEtat = demande.etat[suite]
-  const coordOk = nom.trim().length > 1 && joindre.trim().length > 4
+  // Le bouton retour du téléphone revient à la question, sans quitter la page
+  useEffect(() => {
+    const maj = () => setChoix(window.history.state?.besoin || null)
+    window.addEventListener('popstate', maj)
+    return () => window.removeEventListener('popstate', maj)
+  }, [])
 
-  const texte = [
-    `Bonjour Malick, je suis ${nom.trim()}.`,
-    `Besoin : ${besoin ? besoin.titre : ''}.`,
-    `${qEtat.question} ${etat}.`,
-    message.trim() && `Détails : ${message.trim()}`,
-    `Pour me répondre : ${joindre.trim()}`,
-  ].filter(Boolean).join('\n')
+  // Chaque étape commence en haut : la question reste visible
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    setCopie(false)
+  }, [choix])
 
-  const lienWhatsApp = `${contact.whatsapp}?text=${encodeURIComponent(texte)}`
-  const lienMail = `mailto:${contact.email}?subject=${encodeURIComponent('Demande de contact depuis ton portfolio')}&body=${encodeURIComponent(texte)}`
+  const choisir = (id) => {
+    window.history.pushState({ besoin: id }, '')
+    setChoix(id)
+  }
 
-  const choisirBesoin = (b) => { setBesoin(b); setEtat(''); setEtape(2) }
-  const choisirEtat = (c) => { setEtat(c); setEtape(3) }
+  const copier = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email)
+      setCopie(true)
+    } catch (e) {
+      /* copie impossible : l'adresse reste affichée */
+    }
+  }
 
   return (
     <article className="salle-page contact-page">
-      <a className="salle-page__retour" href="#accueil">← Accueil</a>
-      <SectionLabel>Contact</SectionLabel>
+      <a className="salle-page__retour" href="#accueil">Accueil</a>
 
       <div className="demande">
-        <div className="demande__haut">
-          <span>Demande de contact</span>
-          <span>{etape} / {TOTAL}</span>
-        </div>
-        <div className="demande__barre" aria-hidden="true"><span style={{ width: `${(etape / TOTAL) * 100}%` }} /></div>
-
-        {etape === 1 && (
+        {!besoin ? (
           <section className="demande__etape">
-            <h1 className="title">Comment puis-je vous aider ?</h1>
-            <p className="lead">Choisissez ce qui se rapproche le plus de votre besoin.</p>
+            <h1 className="title">De quoi avez-vous besoin ?</h1>
+            <p className="lead">Touchez une réponse. Vous n’avez rien à écrire.</p>
             <ul className="demande__choix">
               {demande.besoins.map((b) => (
                 <li key={b.id}>
-                  <button type="button" onClick={() => choisirBesoin(b)}>
+                  <button type="button" onClick={() => choisir(b.id)}>
                     <strong>{b.titre}</strong>
-                    <span>{b.detail}</span>
-                    <i aria-hidden="true">→</i>
                   </button>
                 </li>
               ))}
             </ul>
           </section>
-        )}
-
-        {etape === 2 && (
-          <section className="demande__etape">
-            <h1 className="title">{qEtat.question}</h1>
-            <ul className="demande__choix demande__choix--simple">
-              {qEtat.choix.map((c) => (
-                <li key={c}>
-                  <button type="button" onClick={() => choisirEtat(c)}>
-                    <strong>{c}</strong>
-                    <i aria-hidden="true">→</i>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {etape === 3 && (
-          <section className="demande__etape">
-            <h1 className="title">Dites-m’en un peu plus.</h1>
-            <p className="lead">Deux ou trois phrases suffisent. Vous pouvez aussi passer cette étape.</p>
-            <label className="champ">
-              <span>Votre message (facultatif)</span>
-              <textarea rows={5} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Ce qui bloque aujourd’hui, le délai souhaité, un lien utile…" />
-            </label>
-            <button type="button" className="btn btn--primary" onClick={() => setEtape(4)}>Continuer</button>
-          </section>
-        )}
-
-        {etape === 4 && (
-          <section className="demande__etape">
-            <h1 className="title">Comment vous répondre ?</h1>
-            <label className="champ">
-              <span>Votre nom</span>
-              <input type="text" value={nom} onChange={(e) => setNom(e.target.value)} autoComplete="name" />
-            </label>
-            <label className="champ">
-              <span>Votre WhatsApp ou votre e-mail</span>
-              <input type="text" value={joindre} onChange={(e) => setJoindre(e.target.value)} autoComplete="email" />
-            </label>
-            <button type="button" className="btn btn--primary" disabled={!coordOk} onClick={() => setEtape(5)}>Voir le récapitulatif</button>
-          </section>
-        )}
-
-        {etape === 5 && (
-          <section className="demande__etape">
-            <h1 className="title">Votre message est prêt.</h1>
-            <p className="lead">Vérifiez-le, puis choisissez comment l’envoyer. Il s’ouvre déjà rédigé : il ne reste qu’à appuyer sur envoyer.</p>
-            <pre className="demande__recap">{texte}</pre>
+        ) : (
+          <section className="demande__etape" aria-live="polite">
+            <h1 className="title">Envoyez ce message.</h1>
+            <p className="demande__recap">{besoin.message}</p>
             <div className="demande__envoi">
-              <a className="btn btn--primary" href={lienWhatsApp} target="_blank" rel="noreferrer">Envoyer sur WhatsApp</a>
-              <a className="btn btn--secondary" href={lienMail}>Envoyer par e-mail</a>
+              <a className="btn btn--primary" href={`${contact.whatsapp}?text=${encodeURIComponent(besoin.message)}`} target="_blank" rel="noreferrer">Envoyer sur WhatsApp</a>
+              <a className="btn btn--secondary" href={`mailto:${contact.email}?subject=${encodeURIComponent('Contact depuis ton portfolio')}&body=${encodeURIComponent(besoin.message)}`}>Envoyer par e-mail</a>
             </div>
+            <p className="demande__adresse">
+              {contact.email}
+              <br />
+              <button type="button" className="btn btn--link" onClick={copier}>{copie ? 'Adresse copiée' : 'Copier l’adresse'}</button>
+            </p>
+            {besoin.id === 'recruter' && (
+              <div className="demande__plus">
+                <a className="btn btn--secondary" href="cv.pdf" download="CV-Malick-Badiane-Designer-UI-UX.pdf">Télécharger le CV</a>
+                <a className="btn btn--secondary" href={contact.liens[0].url} target="_blank" rel="noreferrer">Voir le LinkedIn</a>
+              </div>
+            )}
+            <button type="button" className="demande__retour" onClick={() => window.history.back()}>Changer de besoin</button>
           </section>
         )}
-
-        {etape > 1 && (
-          <button type="button" className="demande__retour" onClick={() => setEtape(etape - 1)}>← Retour</button>
-        )}
-
-        <p className="demande__direct">
-          Vous préférez parler directement ? <a href={contact.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a> · <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        </p>
       </div>
     </article>
   )

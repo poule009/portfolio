@@ -6,7 +6,7 @@ export const projets = [
   {
     id: 'jang-ia',
     famille: 'ux', // filtre de la page Projets : 'ux' ou 'identite'
-    categorie: 'Étude de cas · UX/UI',
+    categorie: 'Étude de cas UX/UI',
     annee: '2026',
     titre: 'Jàng IA',
     bloquait: 'Une IA qui fait peur et des cours à lire',
@@ -36,7 +36,7 @@ export const projets = [
   {
     id: 'ker',
     famille: 'ux', // filtre de la page Projets : 'ux' ou 'identite'
-    categorie: 'Concept UI · App mobile',
+    categorie: 'Concept UI, application mobile',
     annee: '2026',
     titre: 'Kër',
     description:
@@ -68,7 +68,7 @@ export const projets = [
     id: 'aira-design',
     famille: 'identite', // filtre de la page Projets : 'ux' ou 'identite'
     type: 'identite',
-    categorie: 'Identité visuelle · Logo et charte',
+    categorie: 'Identité visuelle, logo et charte',
     annee: '2026',
     titre: 'AIRA Design',
     description:
@@ -104,8 +104,8 @@ export const projets = [
         { nom: 'Papier rosé', role: 'Base', hex: '#FBF3EF', clair: true },
       ] },
       { titre: 'La typographie', typo: [
-        { nom: 'Poppins', role: 'Tous les textes', graisses: 'Regular 400 · Medium 500', famille: 'Poppins, sans-serif', echantillon: 'Créer avec attention', note: 'Une linéale géométrique dont les formes rondes répondent au cercle de l’œil.' },
-        { nom: 'Chakra Petch', role: 'Réservée au logo', graisses: 'SemiBold 600 · Medium 500', famille: '"Chakra Petch", sans-serif', echantillon: 'AIRA DESIGN', note: 'Ses coupes à 45° et son épaisseur régulière reprennent les règles du symbole.' },
+        { nom: 'Poppins', role: 'Tous les textes', graisses: 'Regular 400, Medium 500', famille: 'Poppins, sans-serif', echantillon: 'Créer avec attention', note: 'Une linéale géométrique dont les formes rondes répondent au cercle de l’œil.' },
+        { nom: 'Chakra Petch', role: 'Réservée au logo', graisses: 'SemiBold 600, Medium 500', famille: '"Chakra Petch", sans-serif', echantillon: 'AIRA DESIGN', note: 'Ses coupes à 45° et son épaisseur régulière reprennent les règles du symbole.' },
       ] },
       { titre: 'Sur les supports',
         planches: [{ src: 'images/aira/elements.webp', alt: 'Éléments graphiques tirés du symbole' }, { src: 'images/aira/banniere-claire.webp', alt: 'Bannière LinkedIn claire' }, { src: 'images/aira/banniere-sombre.webp', alt: 'Bannière LinkedIn sombre' }],
@@ -116,7 +116,7 @@ export const projets = [
     id: 'aira-site',
     famille: 'ux', // filtre de la page Projets : 'ux' ou 'identite'
     type: 'identite',
-    categorie: 'Site web · Wireframes et maquettes',
+    categorie: 'Site web, wireframes et maquettes',
     annee: '2026',
     titre: 'AIRA, le site',
     description:
@@ -150,7 +150,7 @@ export const projets = [
     id: 'jang-identite',
     famille: 'identite', // filtre de la page Projets : 'ux' ou 'identite'
     type: 'identite',
-    categorie: 'Identité visuelle · Logo et charte',
+    categorie: 'Identité visuelle, logo et charte',
     annee: '2026',
     titre: 'Jàng IA, l’identité',
     description:
@@ -176,16 +176,16 @@ export const projets = [
         planches: [{ src: 'images/jang-id/construction.webp', alt: 'Construction du logo' }, { src: 'images/jang-id/declinaisons.webp', alt: 'Les cinq déclinaisons du logo' }, { src: 'images/jang-id/icone-app.webp', alt: 'Icônes d’application et favicon' }],
         regles: ['Rien n’est placé à l’œil : chaque mesure vient de la police.', 'L’icône va du point du i au jambage du g.', 'L’espace entre l’icône et le nom vaut une demi-hauteur de minuscule.'] },
       { titre: 'Les couleurs', palette: [
-        { nom: 'Indigo', role: 'La voix · 30 %', hex: '#1F2B6C', clair: false },
-        { nom: 'Crème', role: 'Le fond · 60 %', hex: '#FFF6E8', clair: true },
-        { nom: 'Mangue', role: 'L’action · 10 %', hex: '#FFB627', clair: true },
+        { nom: 'Indigo', role: 'La voix, 30 %', hex: '#1F2B6C', clair: false },
+        { nom: 'Crème', role: 'Le fond, 60 %', hex: '#FFF6E8', clair: true },
+        { nom: 'Mangue', role: 'L’action, 10 %', hex: '#FFB627', clair: true },
         { nom: 'Piment', role: 'Alerte arnaque', hex: '#D9481F', clair: false },
         { nom: 'Feuille', role: 'Réussite', hex: '#1E8A5E', clair: false },
         { nom: 'Gris ardoise', role: 'Texte secondaire', hex: '#4A5872', clair: false },
       ] },
       { titre: 'La typographie',
         typo: [
-          { nom: 'Poppins', role: 'Une seule famille', graisses: 'Bold · Medium · Regular', famille: 'Poppins, sans-serif', echantillon: 'Apprendre l’IA pas à pas', note: 'Ronde et géométrique comme Jang, avec des minuscules hautes, lisibles même petites. L’échelle des tailles se multiplie par 1,39, un rapport tiré du logo.' },
+          { nom: 'Poppins', role: 'Une seule famille', graisses: 'Bold, Medium, Regular', famille: 'Poppins, sans-serif', echantillon: 'Apprendre l’IA pas à pas', note: 'Ronde et géométrique comme Jang, avec des minuscules hautes, lisibles même petites. L’échelle des tailles se multiplie par 1,39, un rapport tiré du logo.' },
         ],
         planches: [{ src: 'images/jang-id/echelle.webp', alt: 'L’échelle typographique' }, { src: 'images/jang-id/typo-regles.webp', alt: 'Règles et interdits de la typographie' }] },
       { titre: 'Jang et l’app',
@@ -199,7 +199,7 @@ export const projets = [
     id: 'vagues-logo',
     famille: 'identite', // filtre de la page Projets : 'ux' ou 'identite'
     type: 'identite',
-    categorie: 'Identité visuelle · Logo et charte',
+    categorie: 'Identité visuelle, logo et charte',
     annee: '2026',
     titre: 'Mon logo, une vague',
     description:
@@ -230,7 +230,7 @@ export const projets = [
         planches: [{ src: 'images/vagues/declinaisons-seules.webp', alt: 'Les huit déclinaisons de couleurs du logo' }] },
       { titre: 'La typographie',
         typo: [
-          { nom: 'Nunito', role: 'Le nom et les titres', graisses: 'Bold 700 · ExtraBold 800 · Regular 400', famille: 'Nunito, sans-serif', echantillon: 'El Hadji Malick Aidara Badiane', note: 'Ses bouts arrondis reprennent ceux des vagues, avec un trait de même épaisseur partout.' },
+          { nom: 'Nunito', role: 'Le nom et les titres', graisses: 'Bold 700, ExtraBold 800, Regular 400', famille: 'Nunito, sans-serif', echantillon: 'El Hadji Malick Aidara Badiane', note: 'Ses bouts arrondis reprennent ceux des vagues, avec un trait de même épaisseur partout.' },
         ], },
     ],
   },
@@ -304,29 +304,25 @@ export const histoireMalick = [
   {
     titre: 'Le code',
     texte: [
-      'J’ai commencé par le code. Après une formation accélérée de six mois en développement web, j’ai travaillé chez BIMO-tech, à Dakar, et j’ai construit des applications pour des entreprises.',
-      'Bimmo, un logiciel pour les agences immobilières, est celle qui m’a le plus pris. Environ seize mois, presque seul, en partant de presque rien.',
+      'J’ai commencé par le code, avec une formation de six mois en développement web. J’ai ensuite construit Bimmo, un logiciel pour les agences immobilières, presque seul.',
     ],
   },
   {
     titre: 'Le blocage',
     texte: [
-      'Un jour, une cliente m’a dit que l’application était exactement ce qu’il lui fallait. Mais elle avait beaucoup de mal à s’en servir. Devant l’écran, elle ne savait pas où aller ni quoi faire en premier. Elle était perdue.',
-      'Sur le moment, je n’ai pas compris. Toutes les fonctionnalités étaient là. Aujourd’hui je vois très bien : le problème, c’était l’interface.',
+      'Une cliente m’a dit que l’application était exactement ce qu’il lui fallait. Pourtant, devant l’écran, elle était perdue. Toutes les fonctionnalités étaient là : le problème, c’était l’interface.',
     ],
   },
   {
     titre: 'Le déclic',
     texte: [
-      'J’ai voulu devenir plus complet, pas seulement un développeur qui livre du code, mais quelqu’un qui comprend ce que vivent les gens devant son produit.',
-      'Je suis donc entré chez Simplon Sénégal, pour apprendre le design.',
+      'Je voulais comprendre ce que vivent les gens devant un produit. Je suis donc entré chez Simplon Sénégal pour apprendre le design.',
     ],
   },
   {
     titre: 'Le design',
     texte: [
-      'J’y ai appris l’empathie, les méthodes agiles, et surtout à regarder d’abord où les gens bloquent avant de dessiner quoi que ce soit.',
-      'Mes projets sont nés de là : une app pour apprendre l’IA en wolof et en français, un concept de boutique de meubles, et mon identité visuelle.',
+      'J’y ai appris à regarder où les gens bloquent avant de dessiner. Mes projets sont nés de là : une application pour apprendre l’IA en wolof et en français, un concept de boutique de meubles et mon identité visuelle.',
     ],
     liens: [
       { texte: 'Jàng IA', href: '#/projets/jang-ia' },
@@ -337,8 +333,7 @@ export const histoireMalick = [
   {
     titre: 'Aujourd’hui',
     texte: [
-      'Je me considère maintenant plus comme un designer que comme un développeur. Mon passé de développeur m’aide : je livre des maquettes claires, que l’équipe peut vraiment construire.',
-      'J’ai le certificat Google UX Design depuis novembre 2026, et ma certification Simplon arrive en janvier 2027. Je suis polyvalent, et je cherche un poste en entreprise ou des missions en freelance.',
+      'Je suis designer UI/UX. Mon passé de développeur m’aide à livrer des maquettes que l’équipe peut vraiment construire. Je cherche un poste en entreprise ou des missions en freelance.',
     ],
   },
 ]
@@ -348,38 +343,28 @@ export const histoireMalick = [
 export const certifs = [
   {
     titre: 'Google UX Design',
-    meta: 'Certificat professionnel · Coursera · 15 novembre 2026',
+    meta: 'Certificat professionnel Coursera, 15 novembre 2026',
     image: 'images/certificat-google-ux.webp',
     lien: 'https://coursera.org/verify/professional-cert/217X0I9F3QHJ',
   },
   {
     titre: 'Simplon Sénégal, UX/UI Design',
-    meta: 'Certification · janvier 2027',
+    meta: 'Certification, janvier 2027',
     image: '',
     lien: '',
   },
 ]
 
-// Page Contact : demande guidée en 5 étapes. Rien n'est envoyé en cachette :
-// à la fin, WhatsApp ou le mail s'ouvre avec le message déjà écrit.
+// Page Contact : deux touches, rien à écrire. Le message part déjà rédigé
+// dans WhatsApp ou le mail, qui donnent d'eux-mêmes le numéro ou l'adresse.
 export const demande = {
   besoins: [
-    { id: 'interface', titre: 'Concevoir une application ou un site', detail: 'Recherche, maquettes, prototype', suite: 'projet' },
-    { id: 'ameliorer', titre: 'Améliorer un produit existant', detail: 'Audit UX, refonte d’écrans', suite: 'projet' },
-    { id: 'identite', titre: 'Créer une identité visuelle', detail: 'Logo, charte graphique, supports', suite: 'projet' },
-    { id: 'poste', titre: 'Me proposer un poste ou une collaboration', detail: 'Entreprise, stage, mission', suite: 'poste' },
-    { id: 'autre', titre: 'Autre chose', detail: 'Dites-m’en plus à l’étape suivante', suite: 'projet' },
+    { id: 'site', titre: 'Un site ou une application', message: 'Bonjour Malick, j’ai besoin d’un site ou d’une application.' },
+    { id: 'ameliorer', titre: 'Améliorer un produit existant', message: 'Bonjour Malick, je voudrais améliorer un produit existant.' },
+    { id: 'identite', titre: 'Un logo ou une identité visuelle', message: 'Bonjour Malick, j’ai besoin d’un logo ou d’une identité visuelle.' },
+    { id: 'recruter', titre: 'Recruter Malick (poste, stage, mission)', message: 'Bonjour Malick, je voudrais vous parler d’un poste, d’un stage ou d’une mission.' },
+    { id: 'autre', titre: 'Autre chose', message: 'Bonjour Malick, j’ai un projet à vous présenter.' },
   ],
-  etat: {
-    projet: {
-      question: 'Où en est votre projet ?',
-      choix: ['C’est encore une idée', 'J’ai déjà un cahier des charges', 'Le produit existe, il faut l’améliorer', 'Je ne sais pas encore'],
-    },
-    poste: {
-      question: 'Quel type de collaboration ?',
-      choix: ['Un poste en entreprise', 'Un stage', 'Une mission freelance', 'On en parle ensemble'],
-    },
-  },
 }
 
 // Assistant Aira : une base de réponses écrites à la main (aucune IA, aucun serveur).
@@ -401,7 +386,7 @@ export const aira = {
     { q: 'Quelles certifications a-t-il ?', mots: ['certificat', 'certification', 'certifie', 'google', 'coursera', 'ux design'], r: 'Il a le certificat Google UX Design, obtenu en novembre 2026. La certification Simplon UX/UI est attendue en janvier 2027.', lien: { texte: 'Voir les certifications', href: '#/a-propos' } },
     { q: 'Quel est son parcours ?', mots: ['parcours', 'histoire', 'declic', 'avant', 'bimmo', 'bimo', 'bimotech', 'passe', 'debut', 'commence'], r: 'Il a commencé par le code et construit Bimmo, un logiciel pour agences immobilières. Une cliente ne savait pas où cliquer : le problème était l’interface, pas les fonctions. C’est ce qui l’a conduit vers le design.', lien: { texte: 'Lire l’histoire complète', href: '#/a-propos' } },
     { q: 'Est-il disponible ?', mots: ['disponible', 'disponibilite', 'recrute', 'recrutement', 'embauche', 'poste', 'emploi', 'mission', 'freelance', 'stage', 'travailler', 'collaborer', 'collaboration', 'cdi'], r: 'Oui. Malick cherche un poste en entreprise ou des missions en freelance, depuis Dakar.', lien: { texte: 'Lui écrire', href: '#/contact' } },
-    { q: 'Comment le contacter ?', mots: ['contact', 'contacter', 'joindre', 'ecrire', 'whatsapp', 'mail', 'email', 'telephone', 'numero', 'appeler', 'linkedin', 'message'], r: 'Le plus rapide est WhatsApp. La page Contact prépare le message pour vous en quelques questions : il reste à appuyer sur envoyer.', lien: { texte: 'Aller à la page Contact', href: '#/contact' } },
+    { q: 'Comment le contacter ?', mots: ['contact', 'contacter', 'joindre', 'ecrire', 'whatsapp', 'mail', 'email', 'telephone', 'numero', 'appeler', 'linkedin', 'message'], r: 'Le plus rapide est WhatsApp. La page Contact prépare le message pour vous : il reste à appuyer sur envoyer.', lien: { texte: 'Aller à la page Contact', href: '#/contact' } },
     { q: 'Où est-il basé ?', mots: ['ou', 'dakar', 'senegal', 'ville', 'habite', 'base', 'pays', 'localisation', 'distance', 'remote', 'distance'], r: 'À Dakar, au Sénégal. Il peut travailler avec des équipes d’ici ou à distance.' },
     { q: 'Quelles langues parle-t-il ?', mots: ['langue', 'langues', 'wolof', 'francais', 'anglais', 'parle'], r: 'Le français, couramment, et le wolof, sa langue maternelle.' },
     { q: 'Combien ça coûte ?', mots: ['prix', 'tarif', 'tarifs', 'cout', 'combien', 'devis', 'budget', 'payer', 'facture'], r: 'Le prix dépend du projet. Le plus simple est de décrire votre besoin à Malick : il vous répond avec une proposition.', lien: { texte: 'Décrire mon besoin', href: '#/contact' } },

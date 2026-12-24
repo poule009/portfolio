@@ -1,5 +1,4 @@
-// Vagues « ce qui coule » : lignes roses fines qui ondulent lentement.
-// Les trajets sont calculés ici, la boucle est faite en CSS (voir styles.css).
+// Vagues « ce qui coule » : lignes fines, fixes. Les trajets sont calculés ici.
 
 const PERIOD = 720 // largeur d'une ondulation complète
 
@@ -13,7 +12,7 @@ function ligne(y, amplitude, phase, largeur) {
   return d
 }
 
-const REGLAGES = [
+export const REGLAGES = [
   { y: 70, a: 22, p: 0, o: 0.9, w: 1.6 },
   { y: 95, a: 28, p: 140, o: 0.6, w: 1.4 },
   { y: 120, a: 24, p: 300, o: 0.45, w: 1.4 },
@@ -21,12 +20,12 @@ const REGLAGES = [
   { y: 168, a: 20, p: 590, o: 0.2, w: 1.2 },
 ]
 
-export function WaveBand({ animated = true }) {
+export function WaveBand() {
   const largeur = PERIOD * 4 // deux fois la largeur visible, pour boucler sans saut
   return (
     <div className="wave-band" aria-hidden="true">
       <svg
-        className={animated ? 'wave-band__svg is-animated' : 'wave-band__svg'}
+        className="wave-band__svg"
         viewBox={`0 0 ${largeur} 220`}
         preserveAspectRatio="none"
       >

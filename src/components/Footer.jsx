@@ -13,7 +13,6 @@ export default function Footer() {
       <div className="footer__in">
         <div className="footer__cta">
           <Reveal>
-            <p className="footer__label">Contact</p>
             <h2 className="footer__title">
               Un écran qui bloque ?<br />Parlons-en.
             </h2>
@@ -50,18 +49,17 @@ export default function Footer() {
         <div className="footer__bar">
           <div className="footer__id">
             <Logo light />
-            <span className="footer__muted">Designer UI/UX · El Hadji Malick Aidara Badiane</span>
+            <span className="footer__muted">Designer UI/UX, El Hadji Malick Aidara Badiane</span>
           </div>
           <nav className="footer__links" aria-label="Réseaux">
             {contact.liens.map((l) => (
               <a key={l.nom} href={l.url} target="_blank" rel="noreferrer">{l.nom}</a>
             ))}
-            <a href="#accueil">Retour en haut ↑</a>
+            <a href="#accueil">Retour en haut</a>
           </nav>
         </div>
         <div className="footer__copy">
-          <span>© 2026 Malick Badiane · Conçu à Dakar</span>
-          <span>FR</span>
+          <span>© 2026 Malick Badiane, conçu à Dakar</span>
         </div>
       </div>
     </footer>

@@ -1,4 +1,3 @@
-import { SectionLabel } from './Logo.jsx'
 import Reveal from './Reveal.jsx'
 import SplitTitle from './SplitTitle.jsx'
 import { WaveLine } from './Waves.jsx'
@@ -11,7 +10,6 @@ export default function Outils() {
       <WaveLine />
       <div className="section__head">
         <div>
-          <Reveal><SectionLabel>Mes outils</SectionLabel></Reveal>
           <SplitTitle className="title">Les bons outils pour chaque étape.</SplitTitle>
         </div>
       </div>

@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { aira } from '../data/content.js'
+import { aira, projets } from '../data/content.js'
+
+// La visite guidée : Aira accompagne le visiteur de salle en salle
+const VISITE = [
+  ...projets.slice(0, 3).map((p) => ({ href: `#/projets/${p.id}`, titre: p.titre, texte: p.description || `${p.bloquait}. ${p.coule}.` })),
+  { href: '#/a-propos', titre: 'Qui est Malick', texte: 'Voici la personne derrière ces projets.' },
+  { href: '#/contact', titre: 'La sortie', texte: 'La visite est finie. Vous pouvez écrire à Malick.' },
+]
 
 // Enlève accents, majuscules et ponctuation pour comparer des mots simplement
 const nettoyer = (t) => ' ' + t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '
@@ -28,6 +35,12 @@ export default function Aira() {
   const [fil, setFil] = useState([])
   const [saisie, setSaisie] = useState('')
   const filRef = useRef(null)
+  const [etape, setEtape] = useState(null)
+  const visiter = (i) => {
+    setOuvert(false)
+    setEtape(i)
+    window.location.hash = VISITE[i].href
+  }
 
   // Le dernier message reste toujours visible
   useEffect(() => {
@@ -58,7 +71,7 @@ export default function Aira() {
       {ouvert && (
         <section className="aira__panneau" aria-label="Assistant Aira" data-lenis-prevent>
           <header className="aira__tete">
-            <img src="images/aira/icone.webp" alt="" width="32" height="32" />
+            <img src="images/logo/aira.svg" alt="" width="32" height="32" />
             <div><strong>Aira</strong><span>Posez-moi une question</span></div>
             <button type="button" onClick={() => setOuvert(false)} aria-label="Fermer">×</button>
           </header>
@@ -67,11 +80,12 @@ export default function Aira() {
             {fil.map((m, i) => (
               <p key={i} className={`aira__msg aira__msg--${m.de}`}>
                 {m.t}
-                {m.lien && <a href={m.lien.href} onClick={() => setOuvert(false)}>{m.lien.texte} →</a>}
+                {m.lien && <a href={m.lien.href} onClick={() => setOuvert(false)}>{m.lien.texte}</a>}
               </p>
             ))}
           </div>
           <div className="aira__choix">
+            <button type="button" className="aira__visite" onClick={() => visiter(0)}>Faire la visite guidée</button>
             {suggestions.map((s) => (
               <button type="button" key={s.q} onClick={() => repondre(s.q, s)}>{s.q}</button>
             ))}
@@ -79,12 +93,24 @@ export default function Aira() {
           </div>
           <form className="aira__saisie" onSubmit={envoyer}>
             <input type="text" value={saisie} onChange={(e) => setSaisie(e.target.value)} placeholder="Écrivez votre question…" aria-label="Votre question" />
-            <button type="submit" aria-label="Envoyer" disabled={!saisie.trim()}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+            <button type="submit" disabled={!saisie.trim()}>Envoyer</button>
           </form>
         </section>
       )}
+      {etape !== null && !ouvert && (
+        <section className="guide" aria-label="Visite guidée" aria-live="polite">
+          <strong>{VISITE[etape].titre}</strong>
+          <p>{VISITE[etape].texte}</p>
+          <div>
+            <button type="button" className="guide__quitter" onClick={() => setEtape(null)}>Quitter la visite</button>
+            {etape < VISITE.length - 1 && (
+              <button type="button" className="btn btn--primary" onClick={() => visiter(etape + 1)}>Salle suivante</button>
+            )}
+          </div>
+        </section>
+      )}
       <button type="button" className="aira__bouton" onClick={() => setOuvert((o) => !o)} aria-expanded={ouvert} aria-label={ouvert ? 'Fermer Aira' : 'Parler à Aira'}>
-        <img src="images/aira/icone.webp" alt="" width="28" height="28" />
+        <img src="images/logo/aira.svg" alt="" width="28" height="28" />
         <span>Aira</span>
       </button>
     </div>

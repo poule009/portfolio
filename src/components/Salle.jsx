@@ -1,8 +1,11 @@
 import { useRef, useState } from 'react'
 import { projets } from '../data/content.js'
-import { SectionLabel } from './Logo.jsx'
 import { WaveLine } from './Waves.jsx'
 import Reveal from './Reveal.jsx'
+import Reflet from './Reflet.jsx'
+import Porte from './Porte.jsx'
+import SalleMobile from './SalleMobile.jsx'
+import { useMobile } from '../mobile.js'
 
 // Page d'un projet : l'histoire racontée salle par salle (problème, démarche, solution, résultat)
 const ETAPES = [
@@ -14,12 +17,10 @@ const ETAPES = [
 ]
 
 function CartelPage({ p }) {
-  const n = projets.findIndex((x) => x.id === p.id) + 1
   return (
     <p className="cartel-page">
-      <span className="plaque__num">{String(n).padStart(2, '0')}</span>
       <span className="cartel-page__titre">{p.titre}</span>
-      <span className="plaque__meta">{p.categorie} · {p.annee}</span>
+      <span className="plaque__meta">{p.categorie}, {p.annee}</span>
     </p>
   )
 }
@@ -35,7 +36,7 @@ function Toile({ p, src, ratio }) {
 }
 
 
-function Carrousel({ p, ecrans = p.ecransFormateurs || [], ratio = '16 / 10', legende = 'Back-office · écran', parPage = 2 }) {
+function Carrousel({ p, ecrans = p.ecransFormateurs || [], ratio = '16 / 10', legende = 'Écran du back-office', parPage = 2 }) {
   const piste = useRef(null);
   const [pos, setPos] = useState(0);
   const aller = (sens) => {
@@ -50,7 +51,7 @@ function Carrousel({ p, ecrans = p.ecransFormateurs || [], ratio = '16 / 10', le
   const fin = piste.current ? pos >= piste.current.scrollWidth - piste.current.clientWidth - 4 : false;
   return (
     <div className="carrousel">
-      <button className="carrousel__fleche" onClick={() => aller(-1)} disabled={pos <= 0} aria-label="Écrans précédents"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
+      <button className="carrousel__fleche" onClick={() => aller(-1)} disabled={pos <= 0} aria-label="Écrans précédents">Précédent</button>
       <div className="carrousel__piste" ref={piste} onScroll={suivre} style={{ '--n': parPage }}>
         {ecrans.map((src, n) => (
           <figure key={src}>
@@ -59,10 +60,10 @@ function Carrousel({ p, ecrans = p.ecransFormateurs || [], ratio = '16 / 10', le
           </figure>
         ))}
       </div>
-      <button className="carrousel__fleche" onClick={() => aller(1)} disabled={fin} aria-label="Écrans suivants"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+      <button className="carrousel__fleche" onClick={() => aller(1)} disabled={fin} aria-label="Écrans suivants">Suivant</button>
       {p.prototypeFormateurs && (
         <a className="btn btn--secondary carrousel__lien" href={p.prototypeFormateurs} target="_blank" rel="noopener noreferrer">
-          Tester le back-office ↗
+          Tester le back-office
         </a>
       )}
     </div>
@@ -83,7 +84,7 @@ function CarrouselPlanches({ items }) {
   }
   return (
     <div className="carrousel carrousel--planches">
-      <button className="carrousel__fleche" onClick={() => aller(-1)} disabled={i <= 0} aria-label="Planche précédente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
+      <button className="carrousel__fleche" onClick={() => aller(-1)} disabled={i <= 0} aria-label="Planche précédente">Précédent</button>
       <div className="carrousel__piste" ref={piste} onScroll={suivre} style={{ '--n': 1 }}>
         {items.map((pl) => (
           <figure key={pl.src}>
@@ -92,7 +93,7 @@ function CarrouselPlanches({ items }) {
           </figure>
         ))}
       </div>
-      <button className="carrousel__fleche" onClick={() => aller(1)} disabled={i >= items.length - 1} aria-label="Planche suivante"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+      <button className="carrousel__fleche" onClick={() => aller(1)} disabled={i >= items.length - 1} aria-label="Planche suivante">Suivant</button>
       <p className="carrousel__compteur plaque__meta">{i + 1} / {items.length}</p>
     </div>
   )
@@ -101,13 +102,12 @@ function CarrouselPlanches({ items }) {
 function SalleUI({ p, suivant, fiche, ecrans }) {
   return (
     <article className="salle-page salle-ui" style={{ '--c': p.couleur }}>
-      <a className="salle-page__retour" href="#/projets">← Tous les projets</a>
-      <SectionLabel>{p.categorie} · {p.annee}</SectionLabel>
+      <a className="salle-page__retour" href="#/projets">Tous les projets</a>
       <h1 className="title">{p.titre}</h1>
       <p className="salle-page__texte">{p.description}</p>
       {p.prototype && (
         <a className="btn btn--primary salle-page__proto" href={p.prototype} target="_blank" rel="noopener noreferrer">
-          Tester le prototype ↗
+          Tester le prototype
         </a>
       )}
       <dl className="fiche">
@@ -118,12 +118,12 @@ function SalleUI({ p, suivant, fiche, ecrans }) {
 
       <Reveal className="salle-page__vitrine salle-ui__vitrine">
         <Toile p={p} src={p.image} ratio="4 / 3" />
+        <Reflet p={p} src={p.image} classe="reflet--salle" />
         <CartelPage p={p} />
       </Reveal>
 
       <WaveLine />
       <Reveal as="section" className="ui-bloc">
-        <p className="plaque__num">01 / 04</p>
         <h2 className="etape__titre">L’idée</h2>
         <p className="ui-bloc__texte">{p.intention}</p>
       </Reveal>
@@ -132,7 +132,6 @@ function SalleUI({ p, suivant, fiche, ecrans }) {
         <>
           <WaveLine />
           <Reveal as="section" className="ui-bloc">
-            <p className="plaque__num">02 / 04</p>
             <h2 className="etape__titre">Les écrans</h2>
             <Carrousel p={p} ecrans={ecrans} ratio="402 / 874" legende="Écran" parPage={3} />
           </Reveal>
@@ -141,7 +140,6 @@ function SalleUI({ p, suivant, fiche, ecrans }) {
 
       <WaveLine />
       <Reveal as="section" className="ui-bloc">
-        <p className="plaque__num">03 / 04</p>
         <h2 className="etape__titre">Le style</h2>
         <ul className="palette">
           {(p.palette || []).map((c) => (
@@ -156,7 +154,6 @@ function SalleUI({ p, suivant, fiche, ecrans }) {
 
       <WaveLine />
       <Reveal as="section" className="ui-bloc">
-        <p className="plaque__num">04 / 04</p>
         <h2 className="etape__titre">Les détails qui comptent</h2>
         <ul className="ui-details">
           {(p.details || []).map((d) => (
@@ -169,21 +166,17 @@ function SalleUI({ p, suivant, fiche, ecrans }) {
       </Reveal>
 
       <WaveLine />
-      <a className="suivant" href={`#/projets/${suivant.id}`}>
-        <span className="plaque__meta">Salle suivante</span>
-        <span className="suivant__titre">{suivant.titre} →</span>
-      </a>
+      <Porte key={suivant.id} p={suivant} />
     </article>
   )
 }
 
 
-function Bloc({ n, total, titre, children }) {
+function Bloc({ titre, children }) {
   return (
     <>
       <WaveLine />
       <Reveal as="section" className="ui-bloc">
-        <p className="plaque__num">{String(n).padStart(2, '0')} / {String(total).padStart(2, '0')}</p>
         <h2 className="etape__titre">{titre}</h2>
         {children}
       </Reveal>
@@ -194,8 +187,7 @@ function Bloc({ n, total, titre, children }) {
 function SalleIdentite({ p, suivant, fiche }) {
   return (
     <article className="salle-page salle-id" style={{ '--c': p.couleur }}>
-      <a className="salle-page__retour" href="#/projets">← Tous les projets</a>
-      <SectionLabel>{p.categorie} · {p.annee}</SectionLabel>
+      <a className="salle-page__retour" href="#/projets">Tous les projets</a>
       <h1 className="title">{p.titre}</h1>
       <p className="salle-page__texte">{p.description}</p>
       <dl className="fiche">
@@ -210,11 +202,12 @@ function SalleIdentite({ p, suivant, fiche }) {
             <img src={p.hero.src} alt={p.hero.alt} />
           </span>
         </span>
+        <Reflet p={p} src={p.hero.src} classe="reflet--salle" />
         <CartelPage p={p} />
       </Reveal>
 
-      {p.blocs.map((b, k) => (
-        <Bloc key={b.titre} n={k + 1} total={p.blocs.length} titre={b.titre}>
+      {p.blocs.map((b) => (
+        <Bloc key={b.titre} titre={b.titre}>
           {b.concept && (
             <ul className="id-concept">
               {b.concept.map((c) => (<li key={c.titre}><h3>{c.titre}</h3><p>{c.texte}</p></li>))}
@@ -273,7 +266,7 @@ function SalleIdentite({ p, suivant, fiche }) {
             <>
               <p className="plaque__meta id-interdits-titre">À ne jamais faire</p>
               <ul className="id-interdits">
-                {b.interdits.map((i) => <li key={i}>✕ {i}</li>)}
+                {b.interdits.map((i) => <li key={i}>{i}</li>)}
               </ul>
             </>
           )}
@@ -281,15 +274,13 @@ function SalleIdentite({ p, suivant, fiche }) {
       ))}
 
       <WaveLine />
-      <a className="suivant" href={`#/projets/${suivant.id}`}>
-        <span className="plaque__meta">Salle suivante</span>
-        <span className="suivant__titre">{suivant.titre} →</span>
-      </a>
+      <Porte key={suivant.id} p={suivant} />
     </article>
   )
 }
 
 export default function Salle({ id }) {
+  const mobile = useMobile()
   const i = projets.findIndex((p) => p.id === id)
   const p = projets[i]
   if (!p) {
@@ -301,6 +292,7 @@ export default function Salle({ id }) {
     )
   }
   const suivant = projets[(i + 1) % projets.length]
+  if (mobile) return <SalleMobile key={p.id} p={p} suivant={suivant} />
   const histoire = p.histoire || {}
   const fiche = p.fiche || {}
   const ecrans = p.ecrans && p.ecrans.length ? p.ecrans : [p.image].filter(Boolean)
@@ -308,14 +300,13 @@ export default function Salle({ id }) {
   if (p.type === 'ui') return <SalleUI p={p} suivant={suivant} fiche={fiche} ecrans={ecrans} />
   return (
     <article className="salle-page" style={{ '--c': p.couleur }}>
-      <a className="salle-page__retour" href="#/projets">← Tous les projets</a>
-      <SectionLabel>{p.categorie} · {p.annee}</SectionLabel>
+      <a className="salle-page__retour" href="#/projets">Tous les projets</a>
       <h1 className="title">{p.titre}</h1>
       <p className="salle-page__texte">{p.description ? p.description : `${p.bloquait}. ${p.coule}.`}</p>
 
       {p.prototype && (
         <a className="btn btn--primary salle-page__proto" href={p.prototype} target="_blank" rel="noopener noreferrer">
-          Tester le prototype ↗
+          Tester le prototype
         </a>
       )}
 
@@ -332,6 +323,7 @@ export default function Salle({ id }) {
 
       <Reveal className="salle-page__vitrine">
         <Toile p={p} src={p.image} ratio="4 / 3" />
+        <Reflet p={p} src={p.image} classe="reflet--salle" />
         <CartelPage p={p} />
       </Reveal>
 
@@ -341,7 +333,6 @@ export default function Salle({ id }) {
             <WaveLine />
             <Reveal as="section" className={`etape ${k % 2 ? 'etape--inverse' : ''}`}>
               <div className="etape__texte">
-                <p className="plaque__num">{String(k + 1).padStart(2, '0')} / {String(ETAPES.length).padStart(2, '0')}</p>
                 <h2 className="etape__titre">{e.titre}</h2>
                 <p>{histoire[e.cle]}</p>
               </div>
@@ -364,10 +355,7 @@ export default function Salle({ id }) {
       )}
 
       <WaveLine />
-      <a className="suivant" href={`#/projets/${suivant.id}`}>
-        <span className="plaque__meta">Salle suivante</span>
-        <span className="suivant__titre">{suivant.titre} →</span>
-      </a>
+      <Porte key={suivant.id} p={suivant} />
     </article>
   )
 }
