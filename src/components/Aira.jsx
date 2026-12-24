@@ -14,6 +14,10 @@ const nettoyer = (t) => ' ' + t.toLowerCase().normalize('NFD').replace(/[\u0300-
 // Mots trop courants : seuls, ils ne suffisent pas pour répondre
 const FAIBLES = ['qui', 'ou', 'faire', 'voir', 'avant', 'base', 'parle', 'passe', 'debut', 'commence', 'code', 'message', 'app', 'forme', 'ia']
 
+// Un simple bonjour : Aira salue, sans appeler l’IA ni chercher de mot-clé
+const SALUT = /^ (bonjour|bonsoir|salut|coucou|hello|hi|hey|bjr|slt|salam( al[ae]y?k[ou]+m)?)( aira)?( (comment )?(ca va|vas tu|allez vous))? $/
+const BONJOUR = 'Bonjour ! Une question sur Malick ou sur le design ?'
+
 function chercher(question) {
   const texte = nettoyer(question)
   let meilleur = null
@@ -109,7 +113,8 @@ export default function Aira() {
   const envoyer = (e) => {
     e.preventDefault()
     if (!saisie.trim() || attente) return
-    if (aira.relais) demander(saisie.trim())
+    if (SALUT.test(nettoyer(saisie))) setFil((f) => [...f, { de: 'moi', t: saisie.trim() }, { de: 'aira', t: BONJOUR }])
+    else if (aira.relais) demander(saisie.trim())
     else repondre(saisie.trim())
     setSaisie('')
   }
