@@ -1586,3 +1586,14 @@ html[data-calme="true"] .pastille { transition: none; }
 html[data-calme="true"] .pastille { transition: none; }
 
 .aira__note { margin: 0; padding: 0 16px 12px; font-size: 12px; line-height: 16px; color: var(--texte-2); }
+
+/* Aira : peu de boutons à l'ouverture, puis toute la place à la conversation */
+.aira__tete .aira__reset { font: inherit; font-size: 13px; min-height: 44px; padding: 0 8px; border: 0 !important; text-decoration: underline; text-underline-offset: 3px; }
+.aira__tete button[aria-label="Fermer"] { min-width: 44px; min-height: 44px; }
+.aira__choix { flex-direction: column; align-items: flex-start; max-height: none; border-top: 0; }
+.aira__choix button { min-height: 44px; }
+@media (max-width: 700px) {
+  .aira__panneau { position: fixed; left: 8px; right: 8px; top: calc(8px + env(safe-area-inset-top, 0px)); bottom: calc(var(--bas) + 12px); width: auto; max-height: none; }
+  .barre-cachee .aira__panneau { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+}
+.aira__msg--aira { white-space: pre-line; }

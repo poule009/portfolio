@@ -30,6 +30,14 @@ function chercher(question) {
   return score >= 2 ? meilleur : null
 }
 
+// « Écrire à Malick » seulement quand c'est utile : prix, embauche, ou réponse inconnue
+const BESOIN_CONTACT = /\b(prix|tarif|cout|combien|devis|budget|embauch|recrut|poste|emploi|mission|freelance|contact|ecrire|message)/
+const lienContact = (question, reponse) =>
+  BESOIN_CONTACT.test(nettoyer(`${question} ${reponse}`)) ? { texte: 'Écrire à Malick', href: '#/contact' } : undefined
+
+// Les deux sujets proposés à l'ouverture (la visite guidée fait le troisième bouton)
+const ACCUEIL = ['Montrez-moi un projet', 'Est-il disponible ?']
+
 export default function Aira() {
   const [ouvert, setOuvert] = useState(false)
   const [fil, setFil] = useState([])
@@ -69,7 +77,7 @@ export default function Aira() {
     setFil((f) => [
       ...f,
       { de: 'moi', t: question },
-      trouve ? { de: 'aira', t: trouve.r, lien: trouve.lien, q: trouve.q } : { de: 'aira', t: aira.inconnu, lien: { texte: 'Écrire à Malick', href: '#/contact' } },
+      trouve ? { de: 'aira', t: trouve.r, lien: trouve.lien } : { de: 'aira', t: aira.inconnu, lien: { texte: 'Écrire à Malick', href: '#/contact' } },
     ])
   }
   // Question libre : l'IA répond ; si elle est absente ou en panne, les réponses écrites prennent le relais
@@ -89,7 +97,7 @@ export default function Aira() {
       })
       const { texte } = await r.json()
       if (!r.ok || !texte) throw new Error('relais')
-      message = { de: 'aira', t: texte, lien: { texte: 'Écrire à Malick', href: '#/contact' } }
+      message = { de: 'aira', t: texte, lien: lienContact(question, texte) }
     } catch {
       const trouve = chercher(question)
       message = trouve ? { de: 'aira', t: trouve.r, lien: trouve.lien } : { de: 'aira', t: aira.inconnu, lien: { texte: 'Écrire à Malick', href: '#/contact' } }
@@ -106,8 +114,7 @@ export default function Aira() {
     setSaisie('')
   }
 
-  const posees = fil.filter((m) => m.de === 'aira' && m.q).map((m) => m.q)
-  const suggestions = aira.savoir.filter((s) => !s.masque && !posees.includes(s.q)).slice(0, 5)
+  const suggestions = ACCUEIL.map((q) => aira.savoir.find((s) => s.q === q)).filter(Boolean)
 
   return (
     <div className="aira">
@@ -115,7 +122,8 @@ export default function Aira() {
         <section className="aira__panneau" aria-label="Assistant Aira" data-lenis-prevent>
           <header className="aira__tete">
             <img src="images/logo/aira.svg" alt="" width="32" height="32" />
-            <div><strong>Aira</strong><span>Posez-moi une question</span></div>
+            <div><strong>Aira</strong></div>
+            {fil.length > 0 && <button type="button" className="aira__reset" disabled={attente} onClick={() => setFil([])}>Recommencer</button>}
             <button type="button" onClick={() => setOuvert(false)} aria-label="Fermer">×</button>
           </header>
           <div className="aira__fil" aria-live="polite" data-lenis-prevent ref={filRef}>
@@ -128,18 +136,19 @@ export default function Aira() {
             ))}
             {attente && <p className="aira__msg aira__msg--aira">Aira écrit…</p>}
           </div>
-          <div className="aira__choix">
-            <button type="button" className="aira__visite" onClick={() => visiter(0)}>Faire la visite guidée</button>
-            {suggestions.map((s) => (
-              <button type="button" key={s.q} disabled={attente} onClick={() => repondre(s.q, s)}>{s.q}</button>
-            ))}
-            {fil.length > 0 && <button type="button" className="aira__reset" onClick={() => setFil([])}>Recommencer</button>}
-          </div>
+          {fil.length === 0 && (
+            <div className="aira__choix">
+              {suggestions.map((s) => (
+                <button type="button" key={s.q} onClick={() => repondre(s.q, s)}>{s.q}</button>
+              ))}
+              <button type="button" className="aira__visite" onClick={() => visiter(0)}>Faire la visite guidée</button>
+            </div>
+          )}
           <form className="aira__saisie" onSubmit={envoyer}>
-            <input type="text" value={saisie} onChange={(e) => setSaisie(e.target.value)} placeholder="Écrivez votre question…" aria-label="Votre question" maxLength={500} />
+            <input type="text" value={saisie} onChange={(e) => setSaisie(e.target.value)} placeholder="Votre question…" aria-label="Votre question" maxLength={500} />
             <button type="submit" disabled={!saisie.trim() || attente}>Envoyer</button>
           </form>
-          {aira.relais && <p className="aira__note">Vos questions sont lues par une IA, qui peut se tromper. N’écrivez rien de privé.</p>}
+          {aira.relais && <p className="aira__note">Réponses par IA, à vérifier. N’écrivez rien de privé.</p>}
         </section>
       )}
       {etape !== null && !ouvert && (
