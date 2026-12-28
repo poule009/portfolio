@@ -1566,6 +1566,8 @@ html[data-calme="true"] .hero__flot img { animation: none; transform: rotate(var
 }
 .parcours-visite > [id]::before { bottom: calc(100% - 1px); }
 .parcours-visite > [id]::after { top: calc(100% - 1px); transform: scaleY(-1); }
+/* Téléphone : la première vague passe devant le bas des écrans du haut */
+@media (max-width: 700px) { .parcours-visite > .m-bloc#projets { margin-top: 0; } }
 
 /* Téléphone : « Me contacter » flottant, à gauche, au niveau d'Aira */
 @media (max-width: 700px) {
