@@ -234,6 +234,57 @@ export const projets = [
         ], },
     ],
   },
+  {
+    id: 'kittoum',
+    famille: 'identite',
+    type: 'identite',
+    categorie: 'Identité visuelle, logo et charte',
+    annee: '2026',
+    titre: 'KitTOUM',
+    description:
+      'KitTOUM est une agence de gestion locative à Dakar. Son logo s’inspire du toit des cases de Casamance. Ses couleurs sont le bleu et le sable.',
+    client: 'Agence de gestion locative, Dakar',
+    couleur: '#163a8c',
+    image: 'images/kittoum.webp',
+    fiche: { role: 'Identité visuelle, logo, charte graphique et supports', outils: 'Illustrator, Photoshop, Google Fonts, Pinterest', livrables: 'Logo, charte de 18 pages, supports imprimés et digitaux' },
+    hero: { src: 'images/kittoum/horizontal.webp', alt: 'Logo KitTOUM', fond: '#f5f5f7' },
+    blocs: [
+      { titre: 'L’idée',
+        planches: [{ src: 'images/kittoum/histoire.webp', alt: 'Les deux T inspirés de la case à impluvium de Casamance' }, { src: 'images/kittoum/construction.webp', alt: 'Construction de l’icône' }] },
+      { titre: 'Le logo',
+        planches: [{ src: 'images/kittoum/logo.webp', alt: 'Les versions du logo' }, { src: 'images/kittoum/interdits.webp', alt: 'Les usages à éviter' }] },
+      { titre: 'Le style', palette: [
+        { nom: 'Bleu', role: 'La marque', hex: '#163A8C', clair: false },
+        { nom: 'Blanc', role: 'Le fond', hex: '#FFFFFF', clair: true },
+        { nom: 'Gris', role: 'Les blocs', hex: '#F5F5F7', clair: true },
+        { nom: 'Sable', role: 'Les détails', hex: '#EBD6AC', clair: true },
+      ],
+        typo: [
+          { nom: 'Outfit', role: '', graisses: 'SemiBold, Regular', famille: 'Outfit, sans-serif', echantillon: 'Votre bien, bien géré', note: 'Gratuite sur Google Fonts.' },
+        ],
+        planches: [{ src: 'images/kittoum/signes.webp', alt: 'Les trois signes de la marque, le toit, l’angle et le point' }] },
+      { titre: 'Les supports',
+        planches: [{ src: 'images/kittoum/carte.webp', alt: 'Cartes de visite' }, { src: 'images/kittoum/quittances.webp', alt: 'Carnet de quittances de loyer' }, { src: 'images/kittoum/panneau.webp', alt: 'Panneau À louer' }, { src: 'images/kittoum/tshirts.webp', alt: 'T-shirts de l’équipe' }, { src: 'images/kittoum/entete.webp', alt: 'Papier à en-tête' }, { src: 'images/kittoum/whatsapp.webp', alt: 'Profil WhatsApp' }] },
+    ],
+  },
+  {
+    id: 'kittoum-affiches',
+    famille: 'print',
+    type: 'identite',
+    categorie: 'Affiches et print',
+    annee: '2026',
+    titre: 'Affiches KitTOUM',
+    description: 'Deux affiches pour une agence de gestion locative à Dakar, l’une pour les propriétaires qui vivent loin, l’autre sur le suivi du bien.',
+    client: 'Agence de gestion locative, Dakar',
+    couleur: '#ebd6ac',
+    image: 'images/kittoum-affiches.webp',
+    fiche: { role: 'Conception et réalisation', outils: 'Photoshop, Pinterest', livrables: 'Deux affiches en calques modifiables, prêtes à imprimer en A3' },
+    hero: { src: 'images/kittoum/affiches-hero.webp', alt: 'Les deux affiches KitTOUM', fond: '#ebd6ac' },
+    blocs: [
+      { titre: 'Les affiches',
+        planches: [{ src: 'images/kittoum/affiche-lunettes.webp', alt: 'Vous à Paris, l’œil sur Dakar' }, { src: 'images/kittoum/affiche-rideau.webp', alt: 'Loué, encaissé, suivi' }] },
+    ],
+  },
 ]
 
 export const etapes = [

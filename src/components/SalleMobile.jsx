@@ -83,7 +83,7 @@ function Bloc({ b, voir }) {
       {b.typo && b.typo.map((t) => (
         <div key={t.nom} className="m-typo">
           <span style={{ fontFamily: t.famille }}>{t.echantillon}</span>
-          <p>{t.nom}, {t.role.toLowerCase()}</p>
+          <p>{[t.nom, t.role.toLowerCase()].filter(Boolean).join(', ')}</p>
         </div>
       ))}
       {b.regles && <Regles titre="Voir les règles" liste={b.regles} />}
