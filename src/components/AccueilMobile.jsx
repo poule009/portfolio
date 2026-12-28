@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { projets, etapes } from '../data/content.js'
 
 // Téléphone : une carte de projet, sans cadre, sans reflet, sans animation
@@ -23,6 +23,7 @@ const OUTILS = [
 
 export default function AccueilMobile() {
   const [ouvert, setOuvert] = useState(0)
+  const certificat = useRef(null)
   return (
     <>
       <section className="m-bloc" id="projets">
@@ -48,10 +49,15 @@ export default function AccueilMobile() {
       <section className="m-bloc" id="parcours">
         <h2>Qui je suis</h2>
         <p>J’ai d’abord construit des applications. J’ai vu de vraies personnes bloquer dessus, et je me suis formé au design.</p>
-        <a className="m-preuve" href="#/a-propos">
+        <button type="button" className="m-preuve" aria-haspopup="dialog" onClick={() => certificat.current.showModal()}>
           <img src="images/certificat-google-ux.webp" alt="" loading="lazy" />
           <span><strong>Google UX Design</strong>Coursera, novembre 2026</span>
-        </a>
+        </button>
+        {/* Toucher à côté de l'image ferme la fenêtre */}
+        <dialog ref={certificat} className="m-diplome" aria-label="Certificat Google UX Design" onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
+          <button type="button" className="m-diplome__fermer" aria-label="Fermer" onClick={() => certificat.current.close()}>×</button>
+          <img src="images/certificat-google-ux.webp" alt="Certificat Google UX Design de Malick Badiane" loading="lazy" />
+        </dialog>
         <a className="btn btn--secondary m-large" href="#/a-propos">Mon parcours</a>
       </section>
 

@@ -65,7 +65,7 @@ export default function Hero() {
     <div className="hero-wrap">
     <div className="hero-cadre">
     <section className="hero" id="accueil" ref={zoneRef}>
-      <HeroWater zoneRef={zoneRef} />
+      {!mobile && <HeroWater zoneRef={zoneRef} />}
       <div className="hero__content">
         <div className="hero__texte">
         <p className="hero__qui">Designer UI/UX à Dakar</p>

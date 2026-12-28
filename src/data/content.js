@@ -312,11 +312,11 @@ export const etapes = [
 
 // Section Outils de l'accueil : regroupés par usage
 export const outils = [
-  { titre: 'Concevoir', icone: 'frame', texte: 'Des maquettes aux prototypes cliquables, avec des composants que l’équipe peut construire.', liste: [{ nom: 'Figma', icone: 'frame' }] },
-  { titre: 'Identité et visuels', icone: 'palette', texte: 'Logos et chartes graphiques sur Illustrator, visuels et retouches sur Photoshop.', liste: [{ nom: 'Illustrator', icone: 'pen-tool' }, { nom: 'Photoshop', icone: 'image' }] },
-  { titre: 'Organiser et collaborer', icone: 'workflow', texte: 'Ateliers, tâches et documents partagés pour avancer à plusieurs sans se perdre.', liste: [{ nom: 'Miro', icone: 'sticky-note' }, { nom: 'Trello', icone: 'kanban' }, { nom: 'Google Workspace', icone: 'files' }] },
+  { titre: 'Concevoir', icone: 'frame', texte: 'Des maquettes aux prototypes cliquables, avec des composants que l’équipe peut construire.', liste: [{ nom: 'Figma', logo: 'figma' }] },
+  { titre: 'Identité et visuels', icone: 'palette', texte: 'Logos et chartes graphiques sur Illustrator, visuels et retouches sur Photoshop.', liste: [{ nom: 'Illustrator', logo: 'illustrator' }, { nom: 'Photoshop', logo: 'photoshop' }] },
+  { titre: 'Organiser et collaborer', icone: 'workflow', texte: 'Ateliers, tâches et documents partagés pour avancer à plusieurs sans se perdre.', liste: [{ nom: 'Miro', logo: 'miro' }, { nom: 'Trello', logo: 'trello' }, { nom: 'Google Workspace', logo: 'google-workspace' }] },
   { titre: 'Aller plus vite', icone: 'sparkles', texte: 'Les outils d’intelligence artificielle pour explorer, rédiger et construire, avec un regard de designer sur le résultat.', liste: [{ nom: 'Outils d’IA', icone: 'sparkles' }] },
-  { titre: 'Et le code', icone: 'code-xml', texte: 'Je sais intégrer mes maquettes moi-même.', liste: [{ nom: 'HTML', icone: 'code-xml' }, { nom: 'CSS', icone: 'layout-template' }, { nom: 'JavaScript', icone: 'braces' }, { nom: 'PHP', icone: 'server' }, { nom: 'Laravel', icone: 'layers' }] },
+  { titre: 'Et le code', icone: 'code-xml', texte: 'Je sais intégrer mes maquettes moi-même.', liste: [{ nom: 'HTML', logo: 'html' }, { nom: 'CSS', logo: 'css' }, { nom: 'JavaScript', logo: 'javascript' }, { nom: 'PHP', logo: 'php' }, { nom: 'Laravel', logo: 'laravel' }] },
 ]
 
 export const jalons = [

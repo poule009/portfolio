@@ -20,7 +20,7 @@ export default function Outils() {
             <h3 className="outils__titre">{o.titre}</h3>
             <p className="muted">{o.texte}</p>
             <ul className="outils__liste">
-              {o.liste.map((n) => <li key={n.nom}><Icone nom={n.icone} taille={16} />{n.nom}</li>)}
+              {o.liste.map((n) => <li key={n.nom}>{n.logo ? <img className="outils__logo" src={`images/outils/${n.logo}.svg`} alt="" width="16" height="16" /> : <Icone nom={n.icone} taille={16} />}{n.nom}</li>)}
             </ul>
           </Reveal>
         ))}

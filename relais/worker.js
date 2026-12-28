@@ -62,16 +62,16 @@ const FICHES = [
 - Charte : logo, couleurs avec leurs codes, polices, règles d'usage, exemples.
 - Impression : 300 dpi, mode CMJN, fond perdu d'environ 3 mm, texte important loin des bords, vérifier avec l'imprimeur.
 - Écran : RVB ; exporter en SVG pour les formes, PNG ou WebP pour les images.` },
-  { mots: 'outil outils logiciel ia intelligence generer genere generateur gratuit figma stitch canva manus adobe firefly recraft ideogram kittl uizard banani pilot v0 parler voix affiche wireframe maquette', texte: `FICHE OUTILS (décembre 2026, à vérifier)
+  { mots: 'outil outils logiciel ia intelligence generer genere generateur gratuit figma stitch canva manus adobe firefly recraft ideogram kittl uizard banani pilot cora v0 parler voix affiche wireframe maquette', texte: `FICHE OUTILS (décembre 2026, à vérifier)
 - Google Stitch : gratuit (projet expérimental de Google). Crée des écrans à partir d'un texte, d'une image ou de la voix, qu'on peut coller dans Figma. Bon premier choix pour maquetter en parlant.
-- Figma Make : dans Figma ; essai sur l'offre gratuite avec des crédits limités, accès complet à partir d'environ 16 $ par mois.
+- Figma Make : dans Figma ; offre gratuite limitée à 150 crédits IA par jour et 500 par mois ; accès complet à partir d'environ 16 $ par mois.
 - UX Pilot : wireframes et maquettes, extension Figma, offre gratuite limitée.
-- Uizard : transforme aussi une capture ou un croquis en maquette ; gratuit très limité.
-- Canva : le plus simple pour les affiches, avec texte modifiable ; IA limitée en gratuit.
+- Uizard : transforme aussi une capture ou un croquis en maquette ; 3 générations par mois en gratuit.
+- Canva : le plus simple pour les affiches, avec texte modifiable ; son IA s'appelle maintenant Cora, limitée en gratuit.
 - Adobe Firefly : images, intégré aux outils Adobe.
 - Recraft : images vectorielles ; en gratuit, images publiques et pas d'usage commercial.
-- Ideogram : bon pour le texte dans les images ; gratuit très limité.
-- Manus : assistant IA qui exécute des tâches entières, utile pour préparer des visuels ou des recherches.
+- Ideogram : bon pour le texte dans les images ; aucun crédit gratuit pour les comptes créés depuis le 26 novembre 2026.
+- Manus : assistant IA qui exécute des tâches entières, utile pour préparer des visuels ou des recherches ; gratuit : 300 crédits par jour, 1 500 par mois au maximum.
 - Conseil : l'IA fait un premier jet ; le designer vérifie le texte, l'alignement, le contraste et les droits d'usage.` },
 ]
 
