@@ -250,9 +250,9 @@ export const projets = [
     hero: { src: 'images/kittoum/horizontal.webp', alt: 'Logo KitTOUM', fond: '#f5f5f7' },
     blocs: [
       { titre: 'L’idée',
-        planches: [{ src: 'images/kittoum/histoire.webp', alt: 'Les deux T inspirés de la case à impluvium de Casamance' }, { src: 'images/kittoum/construction.webp', alt: 'Construction de l’icône' }] },
+        planches: [{ src: 'images/kittoum/histoire.webp', mobile: 'images/kittoum/histoire-tel.webp', alt: 'Les deux T inspirés de la case à impluvium de Casamance' }, { src: 'images/kittoum/construction.webp', mobile: 'images/kittoum/construction-tel.webp', alt: 'Construction de l’icône' }] },
       { titre: 'Le logo',
-        planches: [{ src: 'images/kittoum/logo.webp', alt: 'Les versions du logo' }, { src: 'images/kittoum/interdits.webp', alt: 'Les usages à éviter' }] },
+        planches: [{ src: 'images/kittoum/logo.webp', mobile: 'images/kittoum/logo-tel.webp', alt: 'Les versions du logo' }, { src: 'images/kittoum/interdits.webp', mobile: 'images/kittoum/interdits-tel.webp', alt: 'Les usages à éviter' }] },
       { titre: 'Le style', palette: [
         { nom: 'Bleu', role: 'La marque', hex: '#163A8C', clair: false },
         { nom: 'Blanc', role: 'Le fond', hex: '#FFFFFF', clair: true },
@@ -262,7 +262,7 @@ export const projets = [
         typo: [
           { nom: 'Outfit', role: '', graisses: 'SemiBold, Regular', famille: 'Outfit, sans-serif', echantillon: 'Votre bien, bien géré', note: 'Gratuite sur Google Fonts.' },
         ],
-        planches: [{ src: 'images/kittoum/signes.webp', alt: 'Les trois signes de la marque, le toit, l’angle et le point' }] },
+        planches: [{ src: 'images/kittoum/signes.webp', mobile: 'images/kittoum/signes-tel.webp', alt: 'Les trois signes de la marque, le toit, l’angle et le point' }] },
       { titre: 'Les supports',
         planches: [{ src: 'images/kittoum/carte.webp', alt: 'Cartes de visite' }, { src: 'images/kittoum/quittances.webp', alt: 'Carnet de quittances de loyer' }, { src: 'images/kittoum/panneau.webp', alt: 'Panneau À louer' }, { src: 'images/kittoum/tshirts.webp', alt: 'T-shirts de l’équipe' }, { src: 'images/kittoum/entete.webp', alt: 'Papier à en-tête' }, { src: 'images/kittoum/whatsapp.webp', alt: 'Profil WhatsApp' }] },
     ],

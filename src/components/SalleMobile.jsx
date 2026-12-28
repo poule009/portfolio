@@ -36,8 +36,8 @@ function Galet({ images, voir, ecran }) {
   return (
     <div className={`m-galet${ecran ? ' m-galet--ecrans' : ''}${images.length === 1 ? ' m-galet--seul' : ''}`}>
       {images.map((i) => (
-        <button type="button" key={i.src} onClick={() => voir(i)} aria-label={`Agrandir : ${i.alt}`}>
-          <img src={i.src} alt={i.alt} loading="lazy" />
+        <button type="button" key={i.src} onClick={() => voir(i.mobile ? { ...i, src: i.mobile } : i)} aria-label={`Agrandir : ${i.alt}`}>
+          <img src={i.mobile || i.src} alt={i.alt} loading="lazy" />
         </button>
       ))}
     </div>
