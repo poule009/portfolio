@@ -1605,3 +1605,6 @@ html[data-calme="true"] .pastille { transition: none; }
   .barre-cachee .aira__panneau { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
 }
 .aira__msg--aira { white-space: pre-line; }
+
+.id-video, .m-video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; }
+.id-toile--plein img { object-fit: cover; padding: 0; }

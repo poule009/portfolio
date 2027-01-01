@@ -72,6 +72,8 @@ function Bloc({ b, voir }) {
           ))}
         </ul>
       )}
+      {b.ecrans && <Galet images={b.ecrans.map((src, n) => ({ src, alt: `${b.legende} ${n + 1}` }))} voir={voir} ecran />}
+      {b.video && <video className="m-video" src={b.video.src} poster={b.video.affiche} aria-label={b.video.alt} controls muted playsInline preload="none" />}
       {b.planches && <Galet images={b.planches} voir={voir} />}
       {b.palette && (
         <ul className="m-couleurs">
@@ -119,9 +121,13 @@ export default function SalleMobile({ p, suivant }) {
         <a className="btn btn--primary m-large" href={p.prototype} target="_blank" rel="noopener noreferrer">Tester le prototype</a>
       )}
 
+      {p.site && (
+        <a className="btn btn--primary m-large" href={p.site} target="_blank" rel="noopener noreferrer">Voir le site en ligne</a>
+      )}
+
       <dl className="m-bref">
-        <div><dt>Mon rôle</dt><dd>{fiche.role}</dd></div>
-        <div><dt>Outils</dt><dd>{fiche.outils}</dd></div>
+        {fiche.role && <div><dt>Mon rôle</dt><dd>{fiche.role}</dd></div>}
+        {fiche.outils && <div><dt>Outils</dt><dd>{fiche.outils}</dd></div>}
         <div><dt>Cadre</dt><dd>{p.client}</dd></div>
         <div><dt>Livrables</dt><dd>{fiche.livrables}</dd></div>
       </dl>

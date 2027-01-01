@@ -46,7 +46,7 @@ export default function Galerie() {
   return (
     <section className={`expo ${sortie ? 'is-sortie' : ''}`}>
       <div className="expo__tete">
-        <h1 className="title">Huit salles, huit histoires.</h1>
+        <h1 className="title">Neuf salles, neuf histoires.</h1>
       </div>
       <div className="filtres" role="group" aria-label="Filtrer les projets">
         {FILTRES.map((f) => (

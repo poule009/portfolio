@@ -190,6 +190,9 @@ function SalleIdentite({ p, suivant, fiche }) {
       <a className="salle-page__retour" href="#/projets">Tous les projets</a>
       <h1 className="title">{p.titre}</h1>
       <p className="salle-page__texte">{p.description}</p>
+      {p.site && (
+        <a className="btn btn--primary salle-page__proto" href={p.site} target="_blank" rel="noopener noreferrer">Voir le site en ligne</a>
+      )}
       <dl className="fiche">
         {[['Rôle', fiche.role], ['Outils', fiche.outils], ['Livrables', fiche.livrables], ['Cadre', p.client]].map(([k, v]) =>
           v ? (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>) : null,
@@ -198,7 +201,7 @@ function SalleIdentite({ p, suivant, fiche }) {
 
       <Reveal className="id-hero">
         <span className="cadre__bois">
-          <span className="cadre__toile id-toile" style={{ '--ratio': '16 / 9', background: p.hero.fond }}>
+          <span className={`cadre__toile id-toile${p.hero.plein ? ' id-toile--plein' : ''}`} style={{ '--ratio': '16 / 9', background: p.hero.fond }}>
             <img src={p.hero.src} alt={p.hero.alt} />
           </span>
         </span>
@@ -226,6 +229,8 @@ function SalleIdentite({ p, suivant, fiche }) {
               ))}
             </ul>
           )}
+          {b.ecrans && <Carrousel p={p} ecrans={b.ecrans} ratio={b.ratio} legende={b.legende} parPage={3} />}
+          {b.video && <video className="id-video" src={b.video.src} poster={b.video.affiche} aria-label={b.video.alt} controls muted playsInline preload="none" />}
           {b.planches && (b.planches.length > 1
             ? <CarrouselPlanches items={b.planches} />
             : <div className="id-planche-wrap"><img className="id-planche" src={b.planches[0].src} alt={b.planches[0].alt} loading="lazy" /></div>)}

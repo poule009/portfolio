@@ -24,7 +24,7 @@ MALICK
 - Outils : Figma, Illustrator, Photoshop, Miro, Trello, Google Workspace, outils d'IA. Code : HTML, CSS, JavaScript, PHP, Laravel.
 - Méthode : le terrain d'abord ; moins mais mieux ; des maquettes pensées pour être codées ; accessible à tous.
 - Langues : wolof (maternelle), français courant ; anglais technique de base.
-- Projets : Jàng IA (application qui apprend l'IA aux adultes, en wolof ou en français ; équipe de 4 ; plus de 100 écrans ; présenté le 13 novembre 2026), Kër (concept d'application de boutique de meubles), AIRA Design (sa signature de designer), AIRA le site (maquettes d'une agence de design à la demande, en préparation), l'identité de Jàng IA, le logo vague de son portfolio.
+- Projets : Jàng IA (application qui apprend l'IA aux adultes, en wolof ou en français ; équipe de 4 ; plus de 100 écrans ; présenté le 13 novembre 2026), Kër (concept d'application de boutique de meubles), AIRA Design (sa signature de designer), AIRA le site (site en ligne d'une agence de design à la demande), l'identité de Jàng IA.
 - Contact public : page Contact du site, WhatsApp +221 78 131 81 76, e-mail elhadjimalickaidara69@gmail.com.
 - Prix : dépend du projet, il répond avec une proposition.`
 
@@ -35,8 +35,7 @@ const FICHES = [
 - Kër : 6 écrans, design system et prototype sur Figma. Livraison annoncée dès le début, paiement Wave ou Orange Money. C'est un concept.
 - AIRA Design : le symbole vient d'un caractère calligraphique avec un œil au centre, celui qui observe avant de créer. Logo en 4 versions, charte de 11 pages (Illustrator, Figma). Couleurs framboise et aubergine, typographie Poppins.
 - AIRA, le site : aider une agence tech à comprendre vite ce qu'elle achète, à quel prix et en combien de temps. Site, espace client, devis en ligne, audit UX express. Enquête auprès de 8 structures. Trois offres à prix visibles.
-- Jàng IA, l'identité : pour les adultes de 35 ans et plus. Compagnon rond, indigo et un peu de mangue. Logo en 5 déclinaisons, mascotte en 9 expressions, charte de 24 pages.
-- Mon logo : deux vagues parallèles avec un petit crochet, comme un trait de pinceau. Direction artistique par Malick, construit avec l'IA (Claude).` },
+- Jàng IA, l'identité : pour les adultes de 35 ans et plus. Compagnon rond, indigo et un peu de mangue. Logo en 5 déclinaisons, mascotte en 9 expressions, charte de 24 pages.` },
   { mots: 'ux recherche utilisateur utilisateurs entretien interview test persona parcours besoin wireframe prototype methode processus sondage questionnaire onboarding', texte: `FICHE UX
 - Quatre temps : comprendre, définir le problème, explorer des idées, tester et livrer.
 - Entretien : questions ouvertes sur des situations vécues (« racontez la dernière fois que... »), sans proposer la réponse.
