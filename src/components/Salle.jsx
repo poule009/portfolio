@@ -199,6 +199,20 @@ function SalleIdentite({ p, suivant, fiche }) {
         )}
       </dl>
 
+      {p.affiches ? (
+        <Reveal className="mur-affiches">
+          {p.affiches.map((a) => (
+            <figure key={a.src} style={{ '--r': a.ratio }}>
+              <span className="cadre__bois">
+                <span className="cadre__toile" style={{ '--ratio': a.ratio }}>
+                  <img src={a.src} alt={a.titre} />
+                </span>
+              </span>
+              <figcaption>{a.titre}</figcaption>
+            </figure>
+          ))}
+        </Reveal>
+      ) : (
       <Reveal className="id-hero">
         <span className="cadre__bois">
           <span className={`cadre__toile id-toile${p.hero.plein ? ' id-toile--plein' : ''}`} style={{ '--ratio': '16 / 9', background: p.hero.fond }}>
@@ -208,6 +222,7 @@ function SalleIdentite({ p, suivant, fiche }) {
         <Reflet p={p} src={p.hero.src} classe="reflet--salle" />
         <CartelPage p={p} />
       </Reveal>
+      )}
 
       {p.blocs.map((b) => (
         <Bloc key={b.titre} titre={b.titre}>

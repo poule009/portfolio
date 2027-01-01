@@ -244,10 +244,11 @@ export const projets = [
     image: 'images/kittoum-affiches.webp',
     fiche: { role: 'Conception et réalisation', outils: 'Photoshop, Pinterest', livrables: 'Deux affiches en calques modifiables, prêtes à imprimer en A3' },
     hero: { src: 'images/kittoum/affiches-hero.webp', alt: 'Les deux affiches KitTOUM', fond: '#ebd6ac' },
-    blocs: [
-      { titre: 'Les affiches',
-        planches: [{ src: 'images/kittoum/affiche-lunettes.webp', alt: 'Vous à Paris, l’œil sur Dakar' }, { src: 'images/kittoum/affiche-rideau.webp', alt: 'Loué, encaissé, suivi' }] },
+    affiches: [
+      { src: 'images/kittoum/affiche-lunettes.webp', titre: 'Vous à Paris, l’œil sur Dakar', ratio: '1600 / 2263' },
+      { src: 'images/kittoum/affiche-rideau.webp', titre: 'Loué, encaissé, suivi', ratio: '1600 / 2263' },
     ],
+    blocs: [],
   },
   {
     id: 'kittoum-site',
@@ -282,6 +283,23 @@ export const projets = [
     image: 'images/aira-affiches.webp',
     fiche: { role: 'Conception de l’affiche', livrables: 'Une affiche' },
     hero: { plein: true, src: 'images/aira-affiches/hero.webp', alt: 'Affiche AIRA, Ne soyez pas juste présents', fond: '#1c1220' },
+    affiches: [{ src: 'images/aira-affiches/affiche.webp', titre: 'Ne soyez pas juste présents', ratio: '1280 / 1600' }],
+    blocs: [],
+  },
+  {
+    id: 'foret-des-lueurs',
+    famille: 'print',
+    type: 'identite',
+    categorie: 'Couverture de livre',
+    titre: 'La Forêt des lueurs',
+    description: 'Une couverture de livre et sa mise en situation.',
+    couleur: '#1d2d44',
+    image: 'images/print/livre-carre.webp',
+    fiche: {},
+    affiches: [
+      { src: 'images/print/couverture.webp', titre: 'La couverture', ratio: '1131 / 1600' },
+      { src: 'images/print/livre.webp', titre: 'Le livre', ratio: '1600 / 1067' },
+    ],
     blocs: [],
   },
 ]

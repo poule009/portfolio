@@ -107,12 +107,27 @@ export default function SalleMobile({ p, suivant }) {
     <article className="m-salle">
       <a className="salle-page__retour m-retour" href="#/projets">Tous les projets</a>
 
+      {p.affiches ? (
+        <div className="mur-affiches">
+          {p.affiches.map((a) => (
+            <figure key={a.src} style={{ '--r': a.ratio }}>
+              <button type="button" className="cadre__bois" onClick={() => setVue({ src: a.src, alt: a.titre })} aria-label={`Agrandir : ${a.titre}`}>
+                <span className="cadre__toile" style={{ '--ratio': a.ratio }}>
+                  <img src={a.src} alt="" />
+                </span>
+              </button>
+              <figcaption>{a.titre}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
       <button type="button" className="m-couverture" style={{ background: p.couleur }} onClick={() => setVue({ src: couverture, alt: p.titre })} aria-label={`Agrandir : ${p.titre}`}>
         <img src={couverture} alt="" />
       </button>
+      )}
 
       <header className="m-tete">
-        <p className="m-genre">{p.categorie}, {p.annee}</p>
+        <p className="m-genre">{[p.categorie, p.annee].filter(Boolean).join(', ')}</p>
         <h1>{p.titre}</h1>
         <p>{p.description || `${p.bloquait}. ${p.coule}.`}</p>
       </header>

@@ -14,7 +14,7 @@ import { useMobile } from '../mobile.js'
 const FORMATS = [
   { w: 440, ratio: '4 / 3' },
   { w: 380, ratio: '4 / 3' },
-  { w: 360, ratio: '1 / 1' },
+  { w: 360, ratio: '4 / 3' },
 ]
 
 const FILTRES = [
@@ -46,7 +46,7 @@ export default function Galerie() {
   return (
     <section className={`expo ${sortie ? 'is-sortie' : ''}`}>
       <div className="expo__tete">
-        <h1 className="title">Neuf salles, neuf histoires.</h1>
+        <h1 className="title">Dix salles, dix histoires.</h1>
       </div>
       <div className="filtres" role="group" aria-label="Filtrer les projets">
         {FILTRES.map((f) => (
@@ -69,7 +69,10 @@ export default function Galerie() {
       <ul className="expo__mur">
         {projets.map((p, i) => {
           if (filtre !== 'tout' && p.famille !== filtre) return null
-          const f = FORMATS[i % FORMATS.length]
+          // Une affiche garde sa vraie forme sur le mur
+          const a = p.affiches?.[0]
+          const f = a ? { w: 300, ratio: a.ratio } : FORMATS[i % FORMATS.length]
+          const vu = a ? { ...p, image: a.src } : p
           return (
             <li key={p.id} className="piece" style={{ '--w': `${f.w}px`, '--ratio': f.ratio, '--i': i }}>
               <a
@@ -82,13 +85,13 @@ export default function Galerie() {
                 aria-label={`Entrer dans la salle : ${p.titre}`}>
                 <span className="cadre__bois">
                   <span className="cadre__toile">
-                    <Apercu projet={p} actif={actif === p.id} />
+                    <Apercu projet={vu} actif={actif === p.id} />
                   </span>
                 </span>
-                <Reflet p={p} src={p.image} classe="reflet--mur" />
+                <Reflet p={vu} src={vu.image} classe="reflet--mur" />
                 <span className="cartel">
                   <span className="cartel__titre">{p.titre}</span>
-                  <span className="plaque__meta">{p.categorie}, {p.annee}</span>
+                  <span className="plaque__meta">{[p.categorie, p.annee].filter(Boolean).join(', ')}</span>
                   <span className="cartel__texte">{p.description ? p.description : `${p.bloquait}. ${p.coule}.`}</span>
                   <span className="cartel__lien">Entrer dans la salle</span>
                 </span>

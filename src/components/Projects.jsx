@@ -62,8 +62,10 @@ export function Apercu({ projet, actif }) {
       <div className="preview__apres" ref={apresRef} style={{ background: projet.couleur, clipPath: decoupe(0, 0) }}>
         {projet.image ? <img src={projet.image} alt="" /> : <Silhouettes couleur="#fff" />}
       </div>
-      <span className="preview__tag preview__tag--avant">Bloquait</span>
-      <span className="preview__tag preview__tag--apres">Coule</span>
+      {!projet.affiches && (<>
+        <span className="preview__tag preview__tag--avant">Bloquait</span>
+        <span className="preview__tag preview__tag--apres">Coule</span>
+      </>)}
     </div>
   )
 }
