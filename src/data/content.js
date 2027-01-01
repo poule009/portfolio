@@ -364,7 +364,7 @@ export const contact = {
   whatsapp: 'https://wa.me/221781318176',
   email: 'elhadjimalickaidara69@gmail.com',
   // Seul LinkedIn est renseigné pour l'instant. Ajouter ici Behance, GitHub, etc. quand les liens existent.
-  liens: [{ nom: 'LinkedIn', url: 'https://www.linkedin.com/in/el-hadji-malick-aidara' }],
+  liens: [{ nom: 'LinkedIn', url: 'https://www.linkedin.com/in/el-hadji-malick-aidara' }, { nom: 'TikTok', url: 'https://www.tiktok.com/@aira.design.sn' }],
 }
 
 // Page À propos : l'histoire en chapitres (à la première personne, sans tirets)
