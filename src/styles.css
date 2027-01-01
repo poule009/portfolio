@@ -1629,3 +1629,7 @@ html[data-calme="true"] .pastille { transition: none; }
 .mur-affiches .cadre__toile { border-style: solid; border-color: #f4f1ea; border-radius: 0; }
 .piece .cadre__toile .preview__frame, .piece .cadre__toile .preview__frame * { border-radius: 0; }
 .piece .cadre__toile .preview__frame .preview__tag { border-radius: 999px; }
+
+.m-carte--marque { border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.m-retour { align-self: flex-start; margin: 0 var(--m); }
+.m-bloc--mur h2 { padding: 0; }

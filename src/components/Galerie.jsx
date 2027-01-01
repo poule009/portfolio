@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { projets } from '../data/content.js'
 import { useCalme } from '../motion.js'
 import Reflet from './Reflet.jsx'
@@ -24,7 +24,35 @@ const FILTRES = [
   { id: 'print', texte: 'Affiches et print' },
 ]
 
+// Sur téléphone, « Tout » range les projets d'un même nom dans une seule case
+const MARQUES = [
+  { nom: 'KitTOUM', image: 'kittoum', contenu: 'Logo, affiches, site', ids: ['kittoum', 'kittoum-affiches', 'kittoum-site'] },
+  { nom: 'AIRA', image: 'aira-design', contenu: 'Logo, affiche, site', ids: ['aira-design', 'aira-affiches', 'aira-site'] },
+  { nom: 'Jàng IA', image: 'jang-identite', contenu: 'Application, identité', ids: ['jang-ia', 'jang-identite'] },
+]
+
+const groupes = MARQUES.flatMap((m) => m.ids)
+const seuls = projets.filter((p) => !groupes.includes(p.id))
+
 export default function Galerie() {
+  // La marque ouverte est gardée dans l'historique : le retour du téléphone ramène à « Tout »
+  const lire = () => MARQUES.find((m) => m.nom === window.history.state?.marque) || null
+  const [marque, setMarque] = useState(lire)
+  useEffect(() => {
+    const suivre = () => setMarque(lire())
+    window.addEventListener('popstate', suivre)
+    return () => window.removeEventListener('popstate', suivre)
+  }, [])
+  const ouvrir = (m) => {
+    window.history.pushState({ marque: m.nom }, '')
+    setMarque(m)
+    window.scrollTo(0, 0)
+  }
+  const filtrer = (id) => {
+    if (marque) window.history.replaceState(null, '')
+    setMarque(null)
+    setFiltre(id)
+  }
   const calme = useCalme()
   const mobile = useMobile()
   const [sortie, setSortie] = useState(false)
@@ -55,15 +83,33 @@ export default function Galerie() {
             type="button"
             className={`filtres__puce${filtre === f.id ? ' is-actif' : ''}`}
             aria-pressed={filtre === f.id}
-            onClick={() => setFiltre(f.id)}
+            onClick={() => filtrer(f.id)}
           >
-            {mobile && f.id === 'identite' ? 'Identités' : f.texte} <span className="filtres__nb">{compte(f.id)}</span>
+            {mobile && f.id === 'identite' ? 'Identités' : f.texte} <span className="filtres__nb">{mobile && f.id === 'tout' ? MARQUES.length + seuls.length : compte(f.id)}</span>
           </button>
         ))}
       </div>
       {mobile ? (
         <div className="m-bloc m-bloc--mur">
-          {projets.filter((p) => filtre === 'tout' || p.famille === filtre).map((p) => <Carte key={p.id} p={p} />)}
+          {filtre !== 'tout' ? (
+            projets.filter((p) => p.famille === filtre).map((p) => <Carte key={p.id} p={p} />)
+          ) : marque ? (<>
+            <button type="button" className="filtres__puce m-retour" onClick={() => window.history.back()}>← Tous les projets</button>
+            <h2>{marque.nom}</h2>
+            {marque.ids.map((id) => <Carte key={id} p={projets.find((p) => p.id === id)} />)}
+          </>) : (<>
+            {MARQUES.map((m) => {
+              const p = projets.find((x) => x.id === m.image)
+              return (
+                <button key={m.nom} type="button" className="m-carte m-carte--marque" onClick={() => ouvrir(m)}>
+                  <span className="m-carte__image" style={{ background: p.couleur }}><img src={p.image} alt="" /></span>
+                  <strong>{m.nom}</strong>
+                  <span>{m.contenu}</span>
+                </button>
+              )
+            })}
+            {seuls.map((p) => <Carte key={p.id} p={p} />)}
+          </>)}
         </div>
       ) : (<>
       <ul className="expo__mur">
